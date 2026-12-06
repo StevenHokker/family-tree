@@ -673,7 +673,7 @@ $('fx').onclick=function(){fxOn=!fxOn;ls('ftfx',fxOn?'on':'off');if(fxOn&&!fxBui
 if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('still');
 setMode(ls('ftm')==='focus');
 /* ── звук: фоновая музыка и щелчок; включаются кнопкой «Войти» ── */
-var SND={"bg": "https://stevenhokker.github.io/family-tree/assets/hymn_to_zagreus.mp3", "click": "https://stevenhokker.github.io/family-tree/assets/click.mp3"},entered=false,sndOn=ls('ftsnd')!=='off',lastClk=0;
+var SND={"bg": "https://stevenhokker.github.io/family-tree/assets/hymn_to_zagreus.mp3?v=f2f67ead", "click": "https://stevenhokker.github.io/family-tree/assets/click.mp3?v=dba240a3"},entered=false,sndOn=ls('ftsnd')!=='off',lastClk=0;
 function mkAudio(src,vol,loop){if(!src)return null;try{var a=new Audio(src);a.preload='auto';a.volume=vol;a.loop=!!loop;return a;}catch(e){return null;}}
 var bgm=null,clk=null;
 function initAudio(){if(bgm||clk)return;bgm=mkAudio(SND.bg,0.35,true);clk=mkAudio(SND.click,0.8,false);}
