@@ -8,9 +8,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 #wrap svg{display:block;width:100%;height:100%}
 #wrap #tree>.bgr{display:none}
 svg.dim .hl{opacity:1!important}
-body.focus svg.dim .p{opacity:.17}
-body.focus svg.dim .e,body.focus svg.dim .m,body.focus svg.dim .pp{opacity:.1}
-body.focus svg.dim .hl{opacity:1!important}
 
 /* верхняя панель */
 .topbar{position:fixed;z-index:6;left:16px;right:16px;top:calc(14px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px;pointer-events:none}
@@ -18,6 +15,8 @@ body.focus svg.dim .hl{opacity:1!important}
 .brand{padding:10px 14px;border-radius:14px;display:flex;align-items:center;gap:10px;min-width:0}
 .sigil{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#5b4b32,#292e36);color:var(--gold2);font-size:17px;border:1px solid rgba(201,169,107,0.4)}
 .brand b{font-size:13px;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
+.brand>div:last-child{min-width:0;overflow:hidden}
+.brand b{display:block;overflow:hidden;text-overflow:ellipsis}
 .brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.03em;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .search{position:relative;margin-left:auto;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:13px;width:min(290px,38vw)}
 .search>span{color:var(--muted)}
@@ -86,7 +85,7 @@ body.focus svg.dim .hl{opacity:1!important}
 .row.step{border-left:2px solid var(--gold);padding-left:10px;font-size:13px}
 .go{display:block;width:100%;margin-top:6px;padding:10px 14px;border-radius:11px;border:1px solid rgba(217,179,108,0.333);background:rgba(217,179,108,0.094);color:var(--gold2);font-weight:600;font-size:13px}
 .go:active{transform:scale(.98)}
-.info.mini .badges,.info.mini .stats,.info.mini .row,.info.mini .go,.info.mini .kin,.info.mini .sum,.info.mini .chain,.info.mini .pr{display:none}
+.info.mini .fam,.info.mini .badges,.info.mini .stats,.info.mini .row,.info.mini .go,.info.mini .kin,.info.mini .sum,.info.mini .chain,.info.mini .pr{display:none}
 .info.mini .infoHead{margin-bottom:0}
 
 /* справка и картинка */
@@ -105,9 +104,9 @@ body.focus svg.dim .hl{opacity:1!important}
 
 @media(max-width:700px){
 .topbar{left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));gap:6px;flex-wrap:wrap}
-.brand{padding:7px 9px;min-width:0;flex:1 1 0}
-.brand b{font-size:10px}
-.brand small{font-size:9px;max-width:34vw}
+.brand{padding:7px 9px;gap:8px;min-width:150px;flex:1 1 0;overflow:hidden}
+.brand b{font-size:10px;letter-spacing:.05em}
+.brand small{font-size:9px;max-width:100%}
 .sigil{width:26px;height:26px}
 .search{order:3;width:100%;margin-left:0;padding:7px 10px}
 .search input{font-size:16px}
@@ -119,6 +118,7 @@ body.focus svg.dim .hl{opacity:1!important}
 body.sel .legend{display:none}
 .zoom{right:8px;bottom:calc(8px + var(--ph))}
 .hint{display:none}
+.flt button{padding:7px 8px;font-size:11px}
 .footer{top:calc(116px + env(safe-area-inset-top,0px));font-size:8px}
 #bn{top:calc(120px + env(safe-area-inset-top,0px))}
 }
@@ -145,6 +145,15 @@ body.sel .legend{display:none}
 .badge.green{background:rgba(92,207,143,0.133);border-color:rgba(92,207,143,0.4);color:#a9efc8}
 #meBtn{font-weight:800;font-size:13px}
 .t2 button{font-size:15px}
+#meBtn{white-space:nowrap;color:var(--gold2)}
+.flt{display:none;position:fixed;z-index:6;left:50%;top:80px;transform:translateX(-50%);gap:4px;padding:4px;border-radius:12px;background:rgba(24,33,43,0.961);border:1px solid rgba(83,97,113,0.478);box-shadow:var(--shadow);white-space:nowrap}
+.flt.on{display:flex}
+.flt button{border:0;border-radius:9px;padding:7px 11px;background:transparent;font-size:12px}
+.flt button.active{background:rgba(255,255,255,0.11);font-weight:700}
+.flt [data-f="b"]{color:#ffe3a6}.flt [data-f="n"]{color:#bfe8fb}
+body.flton .footer{display:none}
+.chip.kb{border-color:#d9b36c;color:#ffe3a6}.chip.kn{border-color:#79b9d7;color:#bfe8fb}
+#pickQ{width:100%;padding:11px 12px;border-radius:11px;border:1px solid rgba(99,112,128,0.533);background:#10141a;color:var(--text);font:inherit;font-size:16px}
 .mm{display:none;position:fixed;left:16px;bottom:76px;z-index:5;border-radius:11px;background:rgba(24,33,43,0.941);border:1px solid rgba(83,97,113,0.478);box-shadow:var(--shadow);overflow:hidden;touch-action:none;cursor:pointer}
 .mm.on{display:block}
 .mm svg{display:block;width:100%;height:100%}
