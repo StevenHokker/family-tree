@@ -28,6 +28,18 @@ html body #intro{background:radial-gradient(ellipse at 50% 0%,#5a1f29 0,#123022 
 #wrap .m .fl{stroke:#ffb3ba}
 #wrap .m[data-i="1"] .fl{stroke:#ff5a5f}
 #wrap .e.ad .fl{stroke:#b9f0cd}
+#wrap .rs.b rect{fill:#1c4a33;stroke:#b6f5c4}
+#wrap .rs.b text{fill:#b6f5c4}
+#wrap .rs.n rect{fill:#2c4338;stroke:#fff}
+#wrap .rs.n text{fill:#fff}
+#wrap .p.rb:where(:not([data-v="1"]))>.card{stroke:#b6f5c4}
+#wrap .p.rm:where(:not([data-v="1"]))>.card{stroke:#fff}
+html body :is(.flt [data-f="b"],.chip.kb,.info span.k1){color:#b6f5c4;border-color:#b6f5c4}
+html body :is(.flt [data-f="n"],.chip.kn,.info span.k2){color:#fff;border-color:#fff}
+html body .flt button:is([data-f="b"],[data-f="n"]){border-color:transparent}
+html body .flt button.active[data-f="b"]{color:#b6f5c4}
+html body .row.fam:has(.chip.kb)>b{color:#b6f5c4}
+html body .row.fam:has(.chip.kn)>b{color:#fff}
 #wrap .xg{pointer-events:none}
 #wrap .xb{animation:xtw 4.5s steps(1,end) infinite}
 #wrap .xb1{animation-delay:-1.5s}
@@ -46,7 +58,8 @@ html body :is(.brand,.tools,.search){animation:xdown .7s ease-out backwards}
 @keyframes xdrop{25%{translate:18px 27vh;rotate:40deg}50%{translate:-12px 54vh;rotate:-35deg}75%{translate:16px 81vh;rotate:30deg}100%{translate:0 112vh;rotate:80deg}}
 #xsl{position:absolute;top:24%;left:0;width:min(150px,34vw);animation:xfly 24s linear infinite}
 @keyframes xfly{0%{translate:-170px 60px;rotate:-9deg}18%{translate:28vw -8px;rotate:-3deg}32%{translate:55vw 6px;rotate:4deg}50%,100%{translate:calc(100vw + 20px) -70px;rotate:-12deg}}
-body.xpan #wrap :is(.xb,.fl){animation-play-state:paused}
+#wrap .fl.xoff{animation-play-state:paused}
+#wrap .shn.xoff{display:none}
 body.still .xf,body.still .xp,body.still #xsl{display:none}
 body.still #wrap .xb,body.still #wrap .live .p,body.still .info.open,body.still :is(.brand,.tools,.search){animation:none}
 @media(prefers-reduced-motion:reduce){.xf,.xp,#xsl{display:none}html body *,#wrap .xb,#wrap .live .p{animation:none!important}}
@@ -147,19 +160,19 @@ body.still .live .p,body.still .gr{animation:none}
 <li><b>Связь между людьми:</b> в досье нажмите «Показать связь…», затем на втором человеке.</li>
 <li><b>Масштаб и сдвиг:</b> кнопки «+» и «−», щипок двумя пальцами или колёсико мыши; схему можно тянуть пальцем. «⌂» — показать всё древо, «▲» и «▼» — перейти к соседнему поколению.</li>
 <li><b>Звук:</b> фоновая музыка и щелчки включаются при входе; кнопка «♪» сверху выключает и включает звук.</li>
-<li><b>Фильтр:</b> когда выбран человек, сверху можно оставить всех родственников, только кровных или только не кровных. Кровные (золотые подписи) связаны через родителей и детей, включая усыновление первой парой; не кровные (голубые) — это супруги кровных родственников (родня этих супругов не показывается). «↺» сбрасывает вид.</li>
+<li><b>Фильтр:</b> когда выбран человек, сверху можно оставить всех родственников, только кровных или только не кровных. Кровные (светло-зелёные подписи) связаны через родителей и детей, включая усыновление первой парой; не кровные (белые) — это супруги кровных родственников (родня этих супругов не показывается). «↺» сбрасывает вид.</li>
 <li><b>Пол:</b> по умолчанию ни у кого не задан, подписи нейтральные. В досье выберите «мужской», «женский» или «нейтральный»: подписи поменяются сразу. Пол запоминается для каждого человека отдельно, пока открыта страница, и нигде не записывается; «сбросить всё» возвращает нейтральные подписи.</li>
 <li><b>Моя семья:</b> кнопка сверху показывает всех ваших родственников в любом колене и их список. В первый раз выберите себя (запоминается в этом браузере), а в досье и поиске появляется «кем приходится вам».</li>
 <li><b>Лента (≡)</b> показывает браки, разводы и усыновления от новых к старым; нажатие на запись ведёт к человеку.</li>
 <li><b>Время (◷):</b> тяните ползунок или нажмите ▶, чтобы увидеть, как древо росло. Картинка (PNG) сохраняет то, что показано на ползунке.</li>
 <li><b>Миникарта</b> появляется слева внизу, когда схема приближена: нажмите или потяните, чтобы переместиться.</li>
 <li><b>Картинка:</b> кнопка со стрелкой вниз собирает схему в PNG.</li></ol>
-<p><b>Обозначения.</b> Светло-розовое сердце — брак, серое перечёркнутое — прежний брак, ярко-красное с белым «!» — кровосмесительный брак (участники такого брака отмечены красной меткой «ЖЕРТВА ИНЦЕСТА»). Рядом с сердцем — полная дата брака. Поколения считаются внутри каждой семьи сверху вниз: I — верхний ряд, где самые ранние браки. Голубой пунктир — приёмный родитель, значок ✧ на карточке — усыновлённый. Золотая обводка — выбранный человек, голубая — его ближайшая родня, золотой пунктир — кровные родственники, голубой точечный — родня по браку. Зелёная точка — человек, от которого строится древо.</p>
+<p><b>Обозначения.</b> Светло-розовое сердце — брак, серое перечёркнутое — прежний брак, ярко-красное с белым «!» — кровосмесительный брак (участники такого брака отмечены красной меткой «ЖЕРТВА ИНЦЕСТА»). Рядом с сердцем — полная дата брака. Поколения считаются внутри каждой семьи сверху вниз: I — верхний ряд, где самые ранние браки. Голубой пунктир — приёмный родитель, значок ✧ на карточке — усыновлённый. Золотая обводка — выбранный человек, голубая — его ближайшая родня, светло-зелёный пунктир — кровные родственники, белый точечный — родня по браку. Зелёная точка — человек, от которого строится древо.</p>
 <button class="cl">Понятно</button></div></div>
 <div class="sheet" id="pick"><div class="box"><h2>Кто вы на схеме?</h2><input id="pickQ" placeholder="Введите своё имя…" autocomplete="off"><div id="pickList"></div><button class="cl">Отмена</button></div></div>
 <div class="sheet" id="feed"><div class="box"><h2>Лента событий</h2><div id="feedList"></div><button class="cl">Закрыть</button></div></div>
 
 <script>window.__FT={"meta": {"title": "Семейное древо · Thorph1nn", "people": 30, "gens": 3, "focus": "5180023752", "legend": ["heart", "broken", "warn", "solid"], "adopt": false, "hidden": 0, "events": [[1796423224, "m", [2070149749, 7354121275]], [1796438370, "a", [1999538966, 2070149749, 7354121275]], [1796438639, "m", [893847495, 1999538966]], [1796439914, "a", [2062385427, 893847495, 1999538966]], [1796462559, "m", [338822189, 6849013303]], [1796463818, "a", [581360275, 2070149749, 7354121275]], [1796463973, "m", [581360275, 2062385427]], [1796464019, "x", [581360275, 2062385427]], [1796464569, "a", [854303965, 2070149749, 7354121275]], [1796464663, "a", [5243166724, 2070149749, 7354121275]], [1796464846, "m", [854303965, 8980532460]], [1796464938, "a", [410328087, 854303965, 8980532460]], [1796465041, "a", [969532547, 854303965, 8980532460]], [1796465915, "a", [5206084945, 893847495, 1999538966]], [1796467993, "m", [581360275, 1695725831]], [1796469393, "a", [508349803, 893847495, 1999538966]], [1796469886, "m", [508349803, 6346727006]], [1796471805, "a", [5073147181, 893847495, 1999538966]], [1796472042, "m", [5073147181, 6146323672]], [1796472205, "x", [5073147181, 6146323672]], [1796472229, "m", [5073147181, 6146323672]], [1796472488, "a", [8622759613, 854303965, 8980532460]], [1796472530, "m", [8504681126, 8622759613]], [1796479630, "m", [5359647856, 9217824099]], [1796556628, "a", [919851154, 2070149749, 7354121275]], [1796557180, "a", [1064897924, 2070149749, 7354121275]], [1796574182, "a", [6577277859, 2070149749, 7354121275]], [1796574520, "a", [5180023752, 2070149749, 7354121275]], [1796574636, "a", [338822189, 2070149749, 7354121275]], [1796622303, "a", [5354977186, 2070149749, 7354121275]], [1796623255, "a", [5359647856, 2070149749, 7354121275]], [1796628938, "a", [737864835, 893847495, 1999538966]], [1796640798, "a", [632923835, 854303965, 8980532460]]]}, "snd": {"bg": "https://stevenhokker.github.io/family-tree/assets/santa_claus.mp3?v=a2e91bef", "click": "https://stevenhokker.github.io/family-tree/assets/click.mp3?v=dba240a3"}};</script>
 <script src="https://stevenhokker.github.io/family-tree/assets/tree-44e64795.js"></script>
-<script>(function(){var d=document,b=d.body,t=0,sm=function(p){try{var v=d.querySelector('#wrap svg');if(v)p?v.pauseAnimations():v.unpauseAnimations()}catch(e){}},off=function(){clearTimeout(t);t=setTimeout(function(){b.classList.remove('xpan');if(!b.classList.contains('still'))sm(0)},180)},on=function(){clearTimeout(t);b.classList.add('xpan');sm(1)};d.addEventListener('pointerdown',on,true);d.addEventListener('pointerup',off,true);d.addEventListener('pointercancel',off,true);d.addEventListener('wheel',function(){on();off()},{capture:true,passive:true});var s=d.getElementById('xsl'),a,x0=0,y0=0;d.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY},true);d.addEventListener('pointerup',function(e){var q=e.target;if(!s||b.classList.contains('still')||!q.closest||!q.closest('#wrap')||q.closest('.p,.e,.m'))return;if(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8)return;var r=s.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;try{if(!a)a=new Audio("https://stevenhokker.github.io/family-tree/assets/sleigh.mp3?v=2fc18c03");a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(x){}},true);})();</script>
+<script>(function(){var d=document,b=d.body,io=window.IntersectionObserver&&new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('xoff',!e.isIntersecting)})},{rootMargin:'60px'}),ob=function(n){if(!io||n.nodeType!==1)return;if(n.matches('.fl,.shn'))io.observe(n);n.querySelectorAll('.fl,.shn').forEach(function(x){io.observe(x)})},w=d.getElementById('wrap');if(io&&w){ob(w);new MutationObserver(function(m){m.forEach(function(r){r.addedNodes.forEach(ob)})}).observe(w,{childList:true,subtree:true})}var s=d.getElementById('xsl'),a,x0=0,y0=0;d.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY},true);d.addEventListener('pointerup',function(e){var q=e.target;if(!s||b.classList.contains('still')||!q.closest||!q.closest('#wrap')||q.closest('.p,.e,.m'))return;if(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8)return;var r=s.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;try{if(!a)a=new Audio("https://stevenhokker.github.io/family-tree/assets/sleigh.mp3?v=2fc18c03");a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(x){}},true);})();</script>
 </body></html>
