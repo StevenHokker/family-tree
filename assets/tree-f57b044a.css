@@ -183,4 +183,4 @@ body.sel .mm{bottom:calc(var(--ph,0px) + 12px)}
 body.tlon .mm,body.tlon.sel .mm{bottom:calc(var(--ph,0px) + 76px)}
 }
 
-html:not(.js) #intro{display:none}
+html:not(.js) #intro,html.ftauto #intro{display:none}

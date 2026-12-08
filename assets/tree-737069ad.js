@@ -515,14 +515,7 @@ $('pickQ').oninput=fillPick;
 var DYN=META.dyn||{},DYNPAGE=META.dynpage||'';
 function goDyn(id){var f=DYN[id];if(!f||f===DYNPAGE)return false;
   try{sessionStorage.setItem('ftin','1');}catch(e){}
-  var u=f+'.html#me';
-  if(window.fetch&&/^https?:/.test(location.protocol)){
-    if(bgm)bgm.pause();tlStop();
-    fetch(f+'.html',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){
-      history.replaceState(null,'',u);document.open();document.write(h);document.close();
-    }).catch(function(){location.replace(u);});
-  }else location.replace(u);
-  return true;}
+  location.replace(f+'.html#me');return true;}
 function openMine(){if(goDyn(ME))return;if(ME&&ME in P)openFamily();}
 $('meBtn').onclick=function(){
   if(ME&&(DYN[ME]||ME in P)){openMine();return;}
@@ -530,7 +523,7 @@ $('meBtn').onclick=function(){
   if(ME&&/^https?:/.test(location.protocol)&&!onIndex){location.replace('index.html#me');return;}
   openPick();
 };
-if(DYNPAGE){var ab=$('allBtn');ab.style.display='';ab.onclick=function(){try{sessionStorage.setItem('ftin','1');}catch(e){}location.href='index.html#all';};}
+if(DYNPAGE){var ab=$('allBtn');ab.style.display='';ab.onclick=function(){try{sessionStorage.setItem('ftin','1');}catch(e){}location.replace('index.html#all');};}
 if(location.hash==='#me'&&ME&&ME in P)setTimeout(openFamily,900);
 /* ── события: лента и ползунок времени ── */
 var ORD={m:0,a:1,x:2},EV=[];
