@@ -193,21 +193,20 @@ function roles(F){
 /* ── родня: кто остаётся на схеме, подписи внутри карточек ── */
 var tagFor=null,FLT='all',famMode=false,pathMode=false,CARD={};
 svg.querySelectorAll('.p').forEach(function(g){CARD[g.getAttribute('data-id')]=g;});
-/* {id:'b' кровный | 'n' не кровный}: без ограничения по коленам.
-   Бывшие супруги берутся только свои: их родня уже не наша. */
+/* {id:'b' кровный | 'n' не кровный}: кровные без ограничения по коленам и только их браки
+   (супруг(а) без своей родни). Бывшие супруги берутся только свои. */
 function family(F){
-  var up={},bl={},out={},seen={},q;
+  var up={},bl={},out={};
   function spread(start,rel,into){var st=[start];into[start]=1;
     while(st.length){var u=st.pop();K(rel,u).forEach(function(v){
       var c=rel===par?u:v,p=rel===par?v:u;
       if(!into[v]&&!isStep(c,p)){into[v]=1;st.push(v);}});}}
   spread(F,par,up);
   Object.keys(up).forEach(function(a){spread(a,kid,bl);});
-  seen[F]=1;q=[F];
-  while(q.length){var u=q.shift();[par,kid,sp].forEach(function(rel){K(rel,u).forEach(function(v){
-    if(!seen[v]){seen[v]=1;q.push(v);}});});}
-  K(ex,F).forEach(function(v){seen[v]=1;});
-  Object.keys(seen).forEach(function(v){if(v!==F&&v in P)out[v]=bl[v]?'b':'n';});
+  Object.keys(bl).forEach(function(v){
+    if(v!==F&&v in P)out[v]='b';
+    K(sp,v).forEach(function(s){if(s!==F&&s in P&&!bl[s])out[s]='n';});});
+  K(ex,F).forEach(function(v){if(v in P&&!bl[v])out[v]='n';});
   return out;}
 function clearTags(){
   svg.querySelectorAll('.gone').forEach(function(e){e.classList.remove('gone');});
