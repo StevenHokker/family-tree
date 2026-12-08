@@ -155,7 +155,7 @@ body.sel .legend{display:none}
 .flt [data-f="b"]{color:#ffe3a6}.flt [data-f="n"]{color:#bfe8fb}
 body.flton .footer{display:none}
 .chip.kb{border-color:#d9b36c;color:#ffe3a6}.chip.kn{border-color:#79b9d7;color:#bfe8fb}
-#pickQ{width:100%;padding:11px 12px;border-radius:11px;border:1px solid rgba(99,112,128,0.533);background:#10141a;color:var(--text);font:inherit;font-size:16px}
+#pickQ,#gateQ{width:100%;padding:11px 12px;border-radius:11px;border:1px solid rgba(99,112,128,0.533);background:#10141a;color:var(--text);font:inherit;font-size:16px}
 .mm{display:none;position:fixed;left:16px;bottom:76px;z-index:5;border-radius:11px;background:rgba(24,33,43,0.941);border:1px solid rgba(83,97,113,0.478);box-shadow:var(--shadow);overflow:hidden;touch-action:none;cursor:pointer}
 .mm.on{display:block}
 .mm svg{display:block;width:100%;height:100%}
