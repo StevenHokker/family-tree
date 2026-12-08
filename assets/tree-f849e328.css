@@ -55,7 +55,7 @@ svg.dim .hl{opacity:1!important}
 /* досье человека */
 .info{position:fixed;right:16px;top:calc(78px + env(safe-area-inset-top,0px));z-index:5;width:300px;max-height:calc(100% - 170px);overflow:auto;padding:16px;border-radius:16px;background:linear-gradient(145deg,rgba(32,42,53,0.969),rgba(21,28,37,0.969));border:1px solid rgba(99,112,128,0.533);box-shadow:var(--shadow);transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .25s,visibility 0s .25s;overscroll-behavior:contain}
 .info.open{transform:translateX(0);visibility:visible;transition:transform .25s}
-.infoHead{display:flex;gap:11px;align-items:center;margin-bottom:12px;padding-right:30px;cursor:pointer}
+.infoHead{display:flex;gap:11px;align-items:center;margin-bottom:12px;padding-right:66px;cursor:pointer}
 .bigAvatar{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#465b6b,#263542);border:1px solid #8da1b3;color:#f1f5f8;font-size:18px;font-weight:800}
 .bigAvatar.bad{border-color:#b9525e;background:linear-gradient(145deg,#5a2a33,#2c1a20)}
 .bigAvatar.photo{border-radius:50%;background-size:cover;background-position:center;background-repeat:no-repeat;font-size:0}
@@ -71,6 +71,8 @@ svg.dim .hl{opacity:1!important}
 .stat small{color:var(--muted);font-size:10px}
 .close{position:absolute;right:10px;top:10px;width:30px;height:30px;border:0;border-radius:9px;background:transparent;color:#aab5bf;font-size:20px;line-height:1;padding:0}
 .close:hover{background:rgba(255,255,255,0.071)}
+.fold{position:absolute;right:44px;top:10px;width:30px;height:30px;border:0;border-radius:9px;background:transparent;color:#aab5bf;font-size:18px;line-height:1;padding:0}
+.fold:hover{background:rgba(255,255,255,0.071)}
 .row{margin:10px 0;line-height:1.7}
 .row>b{display:block;margin-bottom:3px;color:var(--muted);font-size:10px;letter-spacing:.07em;text-transform:uppercase}
 .chip{display:inline-block;padding:3px 11px;margin:0 5px 5px 0;border-radius:999px;background:rgba(255,255,255,0.039);border:1px solid rgba(255,255,255,0.078);font-size:12px;cursor:pointer}
