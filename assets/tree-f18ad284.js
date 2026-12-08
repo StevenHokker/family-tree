@@ -507,7 +507,7 @@ function openFamily(){
   draw(ME);showFamily();fitView();}
 function fillPick(){var box=$('pickList'),v=$('pickQ').value.trim().toLowerCase();box.innerHTML='';
   Object.keys(P).filter(function(i){return NM[i].toLowerCase().indexOf(v)>=0;}).sort(function(a,b){return NM[a].localeCompare(NM[b]);}).slice(0,50).forEach(function(i){
-    var d=el('div','ev',NM[i]);d.onclick=function(){setMe(i);sheet($('pick'),false);if(i in P)openFamily();else goDyn(i);};box.appendChild(d);});}
+    var d=el('div','ev',NM[i]);d.onclick=function(){setMe(i);sheet($('pick'),false);if(!goDyn(i))openFamily();};box.appendChild(d);});}
 function openPick(){$('pickQ').value='';fillPick();sheet($('pick'),true);}
 $('pickQ').oninput=fillPick;
 /* ── DYNASTY_V1: «Моя семья» открывает готовую лёгкую страницу вашей династии (кровные и супруги).
@@ -515,8 +515,15 @@ $('pickQ').oninput=fillPick;
 var DYN=META.dyn||{},DYNPAGE=META.dynpage||'';
 function goDyn(id){var f=DYN[id];if(!f||f===DYNPAGE)return false;
   try{sessionStorage.setItem('ftin','1');}catch(e){}
-  location.replace(f+'.html#me');return true;}
-function openMine(){if(ME&&ME in P){openFamily();return;}goDyn(ME);}
+  var u=f+'.html#me';
+  if(window.fetch&&/^https?:/.test(location.protocol)){
+    if(bgm)bgm.pause();tlStop();
+    fetch(f+'.html',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){
+      history.replaceState(null,'',u);document.open();document.write(h);document.close();
+    }).catch(function(){location.replace(u);});
+  }else location.replace(u);
+  return true;}
+function openMine(){if(goDyn(ME))return;if(ME&&ME in P)openFamily();}
 $('meBtn').onclick=function(){
   if(ME&&(DYN[ME]||ME in P)){openMine();return;}
   var onIndex=/(^|\/)(index\.html)?$/.test(location.pathname);
