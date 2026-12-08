@@ -507,15 +507,23 @@ function openFamily(){
   setTimeout(function(){lastId=ME;show(ME);draw(ME);showFamily();fitView();},0);}
 function fillPick(){var box=$('pickList'),v=$('pickQ').value.trim().toLowerCase();box.innerHTML='';
   Object.keys(P).filter(function(i){return NM[i].toLowerCase().indexOf(v)>=0;}).sort(function(a,b){return NM[a].localeCompare(NM[b]);}).slice(0,50).forEach(function(i){
-    var d=el('div','ev',NM[i]);d.onclick=function(){setMe(i);sheet($('pick'),false);openFamily();};box.appendChild(d);});}
+    var d=el('div','ev',NM[i]);d.onclick=function(){setMe(i);sheet($('pick'),false);if(!goDyn(i))openFamily();};box.appendChild(d);});}
 function openPick(){$('pickQ').value='';fillPick();sheet($('pick'),true);}
 $('pickQ').oninput=fillPick;
+/* ── DYNASTY_V1: «Моя семья» открывает готовую лёгкую страницу вашей династии (кровные и супруги).
+   Раскладку считает бот заранее, телефон ничего не пересчитывает: только грузит маленькую страницу. ── */
+var DYN=META.dyn||{},DYNPAGE=META.dynpage||'';
+function goDyn(id){var f=DYN[id];if(!f||f===DYNPAGE)return false;
+  try{sessionStorage.setItem('ftin','1');}catch(e){}
+  location.href=f+'.html#me';return true;}
+function openMine(){if(goDyn(ME))return;if(ME&&ME in P)openFamily();}
 $('meBtn').onclick=function(){
-  if(ME&&ME in P){openFamily();return;}
+  if(ME&&(DYN[ME]||ME in P)){openMine();return;}
   var onIndex=/(^|\/)(index\.html)?$/.test(location.pathname);
   if(ME&&/^https?:/.test(location.protocol)&&!onIndex){location.href='index.html#me';return;}
   openPick();
 };
+if(DYNPAGE){var ab=$('allBtn');ab.style.display='';ab.onclick=function(){location.href='index.html';};}
 if(location.hash==='#me'&&ME&&ME in P)setTimeout(openFamily,900);
 /* ── события: лента и ползунок времени ── */
 var ORD={m:0,a:1,x:2},EV=[];
@@ -621,11 +629,14 @@ sndUi();
 document.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('button,.chip,.it,a,#bn'))click();},true);
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(bgm)bgm.pause();}else playBg();});
 $('introSub').textContent=META.title||'Семейное древо';
-function enter(){if(entered)return;entered=true;$('intro').classList.add('gone');initAudio();playBg();fxStart();
+function enter(){if(entered)return;entered=true;try{sessionStorage.setItem('ftin','1');}catch(e){}$('intro').classList.add('gone');initAudio();playBg();fxStart();
   if(ls('ftseen')===null){ls('ftseen','1');sheet(hlp,true);}
   setTimeout(function(){var i=$('intro');if(i&&i.parentNode)i.parentNode.removeChild(i);},600);}
 $('enter').onclick=enter;
 try{$('enter').focus();}catch(e){}
+var autoIn=false;try{autoIn=location.hash==='#me'&&sessionStorage.getItem('ftin')==='1';}catch(e){}
+if(autoIn){enter();var again=function(){playBg();document.removeEventListener('pointerdown',again,true);};
+  document.addEventListener('pointerdown',again,true);}   /* музыку браузер даёт включить только по касанию */
 fxApply();
 window.__ftReady=true;
 })();
