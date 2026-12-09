@@ -191,6 +191,10 @@ html:not(.js) #intro,html.ftauto #intro{display:none}
 .tuB.tu-b{bottom:calc(10px + var(--ph,0px) + env(safe-area-inset-bottom,0px))}
 .tuB.tu-t{top:96px}
 .tuB.hid,.tuH.hid{display:none}
+.tuB[data-cp]{padding:8px 12px 8px 8px;align-items:center}
+.tuB[data-cp] .tuK,.tuB[data-cp] .tuS,.tuB[data-cp] .tuF{display:none}
+.tuB[data-cp] .tuM{width:38px;margin:0}
+.tuB[data-cp] .tuX{font-size:13px}
 .tuM{cursor:pointer;flex:none;width:58px;height:auto;margin-top:2px;animation:tuBob 2.6s ease-in-out infinite;transform-origin:50% 90%}
 .tuC{flex:1;min-width:0}
 .tuK{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold2);margin:0 0 3px}
