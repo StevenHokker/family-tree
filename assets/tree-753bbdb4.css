@@ -191,7 +191,7 @@ html:not(.js) #intro,html.ftauto #intro{display:none}
 .tuB.tu-b{bottom:calc(10px + var(--ph,0px) + env(safe-area-inset-bottom,0px))}
 .tuB.tu-t{top:96px}
 .tuB.hid,.tuH.hid{display:none}
-.tuM{flex:none;width:58px;height:auto;margin-top:2px;animation:tuBob 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.tuM{cursor:pointer;flex:none;width:58px;height:auto;margin-top:2px;animation:tuBob 2.6s ease-in-out infinite;transform-origin:50% 90%}
 .tuC{flex:1;min-width:0}
 .tuK{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold2);margin:0 0 3px}
 .tuX{margin:0;font-size:14px;line-height:1.45;color:#dbe3ea}
