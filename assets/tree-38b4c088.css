@@ -204,11 +204,28 @@ html:not(.js) #intro,html.ftauto #intro{display:none}
 .tuH{position:fixed;left:0;top:0;width:90px;height:87px;pointer-events:none;z-index:36;transform-origin:89.5px 12.5px}
 .tuH img{display:block;width:90px;height:87px;animation:tuPoke .8s ease-in-out infinite alternate}
 .tuOn{outline:2px solid #d9b36c;outline-offset:2px}
-body.tuLk .info{overflow:hidden!important;touch-action:none;overscroll-behavior:none}
+body.tuLk .info{overflow:hidden!important;touch-action:none;overscroll-behavior:none;scroll-behavior:smooth}
+.tuH{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tuR{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;pointer-events:none;z-index:35;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tuR.hid{display:none}
+.tuR i{display:block;width:28px;height:28px;border-radius:50%;border:2px solid #f0d49a;box-sizing:border-box;animation:tuRip 1.5s ease-out infinite}
+.tuH.sw{animation:tuSw .9s ease-in-out both}
+.tuH.sw2{animation:tuSw2 .9s ease-in-out both}
+.tuPop{animation:tuPopA .38s cubic-bezier(.2,.9,.3,1.15)}
+.tuM.jump{animation:tuJump .6s ease-out}
+.tuCf{position:fixed;width:8px;height:12px;border-radius:2px;z-index:37;pointer-events:none;animation:tuConf 1.3s cubic-bezier(.15,.7,.3,1) forwards}
 .card.tuOn{stroke:#f0d49a;stroke-width:3;outline:0}
 .tuBtn{display:block;width:100%;margin-top:14px;padding:12px;border-radius:12px;border:1px solid rgba(217,179,108,.7);background:rgba(217,179,108,.2);color:var(--gold2);font-size:15px;font-weight:600}
 @keyframes tuBob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-2px)}}
 @keyframes tuPoke{from{transform:translate(-10px,4px)}to{transform:translate(0,0)}}
-body.still .tuM,body.still .tuH img{animation:none}
-@media (prefers-reduced-motion:reduce){.tuM,.tuH img{animation:none}}
+@keyframes tuRip{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes tuSw{from{translate:0 30px}to{translate:0 -50px}}
+@keyframes tuSw2{from{translate:0 -50px}to{translate:0 30px}}
+@keyframes tuPopA{from{opacity:0;translate:0 14px;scale:.95}}
+@keyframes tuJump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-14px) scale(1.1,.94) rotate(-8deg)}60%{transform:translateY(0) scale(.94,1.06)}100%{transform:translateY(0) scale(1)}}
+@keyframes tuConf{from{translate:0 0;rotate:0deg;opacity:1}to{translate:var(--x) var(--y);rotate:var(--r);opacity:0}}
+body.still .tuM,body.still .tuH img,body.still .tuPop,body.still .tuR i,body.still .tuH.sw,body.still .tuH.sw2{animation:none}
+body.still .tuH,body.still .tuR,body.still .info{transition:none;scroll-behavior:auto}
+body.still .tuCf,body.still .tuR{display:none}
+@media (prefers-reduced-motion:reduce){.tuM,.tuH img,.tuPop,.tuR i,.tuH.sw,.tuH.sw2{animation:none}.tuH,.tuR{transition:none}.tuCf,.tuR{display:none}body.tuLk .info{scroll-behavior:auto}}
 @media(max-width:700px){.tuB{padding:10px 12px 10px 8px}.tuM{width:48px}.tuX{font-size:13px}}
