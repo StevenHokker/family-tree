@@ -186,3 +186,28 @@ body.tlon .mm,body.tlon.sel .mm{bottom:calc(var(--ph,0px) + 76px)}
 }
 
 html:not(.js) #intro,html.ftauto #intro{display:none}
+
+.tuB{position:fixed;left:50%;transform:translateX(-50%);width:min(94vw,410px);box-sizing:border-box;z-index:35;display:flex;gap:10px;align-items:flex-start;padding:12px 14px 12px 10px;border-radius:16px;background:linear-gradient(150deg,#26313e,#161d26);border:1px solid rgba(217,179,108,.55);box-shadow:var(--shadow);color:var(--text)}
+.tuB.tu-b{bottom:calc(10px + var(--ph,0px) + env(safe-area-inset-bottom,0px))}
+.tuB.tu-t{top:96px}
+.tuB.hid,.tuH.hid{display:none}
+.tuM{flex:none;width:58px;height:auto;margin-top:2px;animation:tuBob 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.tuC{flex:1;min-width:0}
+.tuK{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold2);margin:0 0 3px}
+.tuX{margin:0;font-size:14px;line-height:1.45;color:#dbe3ea}
+.tuS{margin:7px 0 0;font-size:12px;color:var(--gold2);min-height:16px}
+.tuF{display:flex;align-items:center;gap:8px;margin-top:9px}
+.tuN{margin-right:auto;font-size:11px;color:var(--muted)}
+.tuB button{border:1px solid rgba(217,179,108,.4);background:rgba(217,179,108,.14);color:var(--gold2);border-radius:10px;padding:8px 13px;font-size:13px;font-weight:600;min-height:34px}
+.tuB button.tuQ{border-color:transparent;background:transparent;color:var(--muted);font-weight:400;padding:8px 6px}
+.tuB button:active{background:rgba(217,179,108,.28)}
+.tuH{position:fixed;left:0;top:0;width:90px;height:87px;pointer-events:none;z-index:36;transform-origin:89.5px 12.5px}
+.tuH img{display:block;width:90px;height:87px;animation:tuPoke .8s ease-in-out infinite alternate}
+.tuOn{outline:2px solid #d9b36c;outline-offset:2px}
+.card.tuOn{stroke:#f0d49a;stroke-width:3;outline:0}
+.tuBtn{display:block;width:100%;margin-top:14px;padding:12px;border-radius:12px;border:1px solid rgba(217,179,108,.7);background:rgba(217,179,108,.2);color:var(--gold2);font-size:15px;font-weight:600}
+@keyframes tuBob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-2px)}}
+@keyframes tuPoke{from{transform:translate(-10px,4px)}to{transform:translate(0,0)}}
+body.still .tuM,body.still .tuH img{animation:none}
+@media (prefers-reduced-motion:reduce){.tuM,.tuH img{animation:none}}
+@media(max-width:700px){.tuB{padding:10px 12px 10px 8px}.tuM{width:48px}.tuX{font-size:13px}}
