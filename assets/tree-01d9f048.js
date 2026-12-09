@@ -694,7 +694,7 @@ document.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(bgm)bgm.pause();}else playBg();});
 $('introSub').textContent=META.title||'Семейное древо';
 function enter(){if(entered)return;entered=true;try{sessionStorage.setItem('ftin','1');}catch(e){}$('intro').classList.add('gone');initAudio();playBg();fxStart();
-  if(ls('ftseen')===null){ls('ftseen','1');sheet(hlp,true);}else{gateCheck();if(window.__ftTour)window.__ftTour.offer();}
+  ls('ftseen','1');gateCheck();if(window.__ftTour)window.__ftTour.offer();
   setTimeout(function(){var i=$('intro');if(i&&i.parentNode)i.parentNode.removeChild(i);},600);}
 $('enter').onclick=enter;
 try{$('enter').focus();}catch(e){}
