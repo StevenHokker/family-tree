@@ -320,7 +320,7 @@ function show(id){
   var b=el('button','go','Показать связь с другим человеком');
   b.onclick=function(){linkFrom=id;famMode=false;setOpen(false);draw(null);bn.textContent='Нажмите на второго человека на схеме · отмена: нажать сюда';bn.style.display='block';};
   pan.appendChild(b);
-  var fb2=el('button','go',id===ME?'Моя семья':'Показать семью этого человека');fb2.onclick=function(){openFamily(id);};pan.appendChild(fb2);dock();
+  var fb2=el('button','go',id===ME?'Моя семья':'Показать семью этого человека');fb2.onclick=function(){openOther(id);};pan.appendChild(fb2);dock();
 }
 function path(a,b,useEx){
   var prev={};prev[a]=null;var q=[a];
@@ -598,11 +598,16 @@ function ownGender(v){
 /* ── DYNASTY_V1: «Моя семья» открывает готовую лёгкую страницу вашей династии (кровные и супруги).
    Раскладку считает бот заранее, телефон ничего не пересчитывает: только грузит маленькую страницу. ── */
 var DYN=META.dyn||{},DYNPAGE=META.dynpage||'';
-function goDyn(id){var f=DYN[id];if(!f||f===DYNPAGE)return false;
+function goDyn(id,h){var f=DYN[id];if(!f||f===DYNPAGE)return false;
   if(!/^https?:/.test(location.protocol))return false;   /* файл из Telegram (content://, file://): страниц рядом нет, переход плодит пустые вкладки */
   try{sessionStorage.setItem('ftin','1');}catch(e){}
-  location.replace(f+'.html#me');return true;}
+  location.replace(f+'.html#'+(h||'me'));return true;}
 function openMine(){if(goDyn(ME))return;if(ME&&ME in P)openFamily();else openPick();}
+/* «Показать семью этого человека»: тот же путь, что у «Моя семья» — готовая страница династии этого человека, а если она та же или её нет, семья открывается здесь */
+function openOther(id){
+  if(id===ME){openMine();return;}
+  if(DYN[id]&&DYN[id]!==DYNPAGE&&/^https?:/.test(location.protocol)){try{sessionStorage.setItem('ftfam',id);}catch(e){}if(goDyn(id,'fam'))return;}
+  if(id in P)openFamily(id);}
 $('meBtn').onclick=function(){
   if(ME&&(DYN[ME]||ME in P)){openMine();return;}
   var onIndex=/(^|\/)(index\.html)?$/.test(location.pathname);
@@ -611,6 +616,8 @@ $('meBtn').onclick=function(){
 };
 if(DYNPAGE&&/^https?:/.test(location.protocol)){var ab=$('allBtn');ab.style.display='';ab.onclick=function(){try{sessionStorage.setItem('ftin','1');}catch(e){}location.replace('index.html#all');};}
 if(location.hash==='#me'&&ME&&ME in P)setTimeout(openFamily,900);
+if(location.hash==='#fam'){var ftf='';try{ftf=sessionStorage.getItem('ftfam')||'';sessionStorage.removeItem('ftfam');}catch(e){}
+  if(ftf&&ftf in P)setTimeout(function(){openFamily(ftf);},900);}
 /* ── события: лента и ползунок времени ── */
 var ORD={m:0,a:1,x:2},EV=[];
 (META.events||[]).forEach(function(e){
@@ -720,7 +727,7 @@ function enter(){if(entered)return;entered=true;try{sessionStorage.setItem('ftin
   setTimeout(function(){var i=$('intro');if(i&&i.parentNode)i.parentNode.removeChild(i);},600);}
 $('enter').onclick=enter;
 try{$('enter').focus();}catch(e){}
-var autoIn=false;try{autoIn=(location.hash==='#me'||location.hash==='#all')&&sessionStorage.getItem('ftin')==='1';}catch(e){}
+var autoIn=false;try{autoIn=(location.hash==='#me'||location.hash==='#all'||location.hash==='#fam')&&sessionStorage.getItem('ftin')==='1';}catch(e){}
 if(autoIn){enter();var again=function(){playBg();document.removeEventListener('pointerdown',again,true);};
   document.addEventListener('pointerdown',again,true);}   /* музыку браузер даёт включить только по касанию */
 fxApply();
@@ -745,6 +752,10 @@ function pickCard(){
     if(r.width<20||r.left<4||r.right>W-4||r.top<120||r.bottom>H-120)continue;
     d=Math.abs(r.left+r.width/2-W/2)+Math.abs(r.top+r.height/2-H/2);if(d<bd){bd=d;best=cs[i];}}
   return best;}
+function meChip(){   /* чип «это я» / «это не я» в досье; если его не видно — шапка досье */
+  var cs=pan.querySelectorAll('.chip'),i;
+  for(i=0;i<cs.length;i++)if(/^это\s/.test(cs[i].textContent)&&shown(cs[i]))return cs[i];
+  return Q('#info .infoHead')||Q('#info');}
 function clearQ(){var q=$('q');if(q&&q.value){q.value='';try{q.dispatchEvent(new Event('input',{bubbles:true}));}catch(e){}}try{q.blur();}catch(e){}}
 function tgt(s){var t=typeof s.sel==='function'?s.sel():s.sel;if(typeof t==='string')t=Q(t);return t&&shown(t)?t:null;}
 function clickIn(e,sel){return !!(e.target&&e.target.closest&&e.target.closest(sel));}
@@ -753,7 +764,7 @@ var S=[
 {k:'Привет!',x:'Я проведу вас по всем разделам страницы за пару минут. Делайте то, на что показывает рука, или жмите «Дальше».',start:1},
 {k:'Поиск',x:'Начните вводить имя участника: список подскажет, а выбор перенесёт к его карточке.',sel:'#sb',on:['input'],ok:function(e){return e.target&&e.target.id==='q'&&e.target.value.length>0;},leave:clearQ},
 {k:'Карточка',x:'Нажмите на любую карточку на схеме.',sel:pickCard,al:'.p',on:['click','pointerup'],chk:isOpen,skip:isOpen},
-{k:'Досье',x:'Это досье: родители, супруги, дети, братья и сёстры. На схеме остаётся только его родня, а в карточках видно, кем каждый ему приходится. Панель можно листать. Нажмите «это я» у себя: подписи родства станут точными, а свой пол потом можно указать в этом же профиле.',sel:'#info',al:'#info .chip',skip:function(){return !isOpen();}},
+{k:'Досье',x:'Это досье: родители, супруги, дети, братья и сёстры. На схеме остаётся только его родня, а в карточках видно, кем каждый ему приходится. Нажмите «это я» у себя: подписи родства станут точными, а свой пол потом можно указать в этом же профиле.',sel:meChip,al:'#info .chip',skip:function(){return !isOpen();},enter:function(){pan.scrollTop=0;}},
 {k:'Пол для подписей',x:'Выберите пол — и подписи родства станут точными («брат», «сестра»…). Нажмите на любой вариант. Это видно только вам.',sel:function(){var r=genRow();return r&&r.querySelector('.chip');},al:function(e){var r=genRow();return !!(r&&r.contains(e.target)&&e.target.classList&&e.target.classList.contains('chip'));},on:['click'],ok:function(e){var r=genRow();return !!(r&&r.contains(e.target)&&e.target.classList&&e.target.classList.contains('chip'));},skip:function(){return !genRow();},enter:function(){var r=genRow();if(r&&r.scrollIntoView)try{r.scrollIntoView({block:'nearest'});}catch(e){}}},
 {k:'Связь между людьми',x:'Кнопка «Показать связь…» в досье показывает цепочку родства между двумя людьми: потом сами нажмёте её, выберете второго человека.',sel:'#info .go',skip:function(){return !Q('#info .go');},enter:function(){var b=Q('#info .go');if(b&&b.scrollIntoView)try{b.scrollIntoView({block:'nearest'});}catch(e){}}},
 {k:'Фильтр',x:'Сверху можно оставить всех родственников, только кровных или только не кровных. Выберите вариант.',sel:'#flt',on:['click'],ok:function(e){return clickIn(e,'#flt button');},skip:function(){return !$('flt').classList.contains('on');}},
@@ -809,6 +820,7 @@ function sync(){   /* окно (выбор себя, пол, справка) о�
 }
 function mk(){
   if(box)return;
+  document.body.classList.add('tuLk');   /* досье во время обучения листать нельзя: прокручивает только обучение */
   box=el('div','tuB tu-b');box.setAttribute('role','dialog');box.setAttribute('aria-live','polite');
   if(IMG_E){var m=el('img','tuM');m.alt='';m.width=58;m.height=52;m.src=IMG_E;m.onclick=say;box.appendChild(m);}
   var c=el('div','tuC');c.appendChild(el('p','tuK'));c.appendChild(el('p','tuX'));c.appendChild(el('p','tuS'));
@@ -926,8 +938,9 @@ function finish(ok){   /* ok: обучение пройдено до конца;
   if(mo){try{mo.disconnect();}catch(e){}mo=null;}
   try{sessionStorage.removeItem('fttourgo');}catch(e){}
   if(sayA){try{sayA.pause();}catch(e){}sayA=null;}
-  lockOff();window.removeEventListener('resize',onRes);document.removeEventListener('pointerdown',onDown,true);document.removeEventListener('transitionend',onTr,true);
+  lockOff();window.removeEventListener('resize',onRes);document.removeEventListener('pointerdown',onDown,true);document.removeEventListener('transitionend',onTr,true);document.removeEventListener('click',onTr,true);
   [box,hand].forEach(function(n){if(n&&n.parentNode)n.parentNode.removeChild(n);});
+  document.body.classList.remove('tuLk');
   box=hand=bub=null;idx=-1;window.__ftTourOn=false;
   if(ok)lss('fttour','done');else try{sessionStorage.setItem('fttourskip','1');}catch(e){}
 }
@@ -936,7 +949,7 @@ function onTr(e){if(e.target&&e.target.closest&&e.target.closest('.tuB,.tuH'))re
 function onDown(e){if(hand&&e.target&&e.target.closest&&e.target.closest('#tree'))hand.style.visibility='hidden';}
 function start(from,cnt){
   if(window.__ftTourOn)return;window.__ftTourOn=true;fin=false;idx=-1;tlOpened=false;shownN=cnt||0;wt=false;
-  mk();lockOn();window.addEventListener('resize',onRes);document.addEventListener('pointerdown',onDown,true);document.addEventListener('transitionend',onTr,true);
+  mk();lockOn();window.addEventListener('resize',onRes);document.addEventListener('pointerdown',onDown,true);document.addEventListener('transitionend',onTr,true);document.addEventListener('click',onTr,true);
   go(from||0);
 }
 function idle(cb){   /* ждём, пока закроются вход и окна (до 10 минут: человек может долго выбирать себя) */

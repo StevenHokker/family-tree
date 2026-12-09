@@ -204,6 +204,7 @@ html:not(.js) #intro,html.ftauto #intro{display:none}
 .tuH{position:fixed;left:0;top:0;width:90px;height:87px;pointer-events:none;z-index:36;transform-origin:89.5px 12.5px}
 .tuH img{display:block;width:90px;height:87px;animation:tuPoke .8s ease-in-out infinite alternate}
 .tuOn{outline:2px solid #d9b36c;outline-offset:2px}
+body.tuLk .info{overflow:hidden!important;touch-action:none;overscroll-behavior:none}
 .card.tuOn{stroke:#f0d49a;stroke-width:3;outline:0}
 .tuBtn{display:block;width:100%;margin-top:14px;padding:12px;border-radius:12px;border:1px solid rgba(217,179,108,.7);background:rgba(217,179,108,.2);color:var(--gold2);font-size:15px;font-weight:600}
 @keyframes tuBob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-2px)}}
