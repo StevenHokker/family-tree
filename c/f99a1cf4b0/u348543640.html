@@ -5,7 +5,7 @@
 <link rel="icon" href="data:,">
 <title>Семейное древо · Денис</title>
 <script>document.documentElement.className+=' js';try{if((location.hash==='#me'||location.hash==='#all'||location.hash==='#fam')&&sessionStorage.getItem('ftin')==='1')document.documentElement.className+=' ftauto';}catch(e){}setTimeout(function(){if(window.__ftReady)return;var i=document.getElementById('intro');if(i)i.style.display='none';},4000);</script>
-<link rel="stylesheet" href="https://stevenhokker.github.io/family-tree/assets/tree-9a3861ba.css"><style>
+<link rel="stylesheet" href="https://stevenhokker.github.io/family-tree/assets/tree-f859bb6c.css"><style>
 :root:root{--bg:#111;--panel:#0d0d0d;--panel2:#171717;--line:#555;--text:#f0eee8;--muted:#a9a7a4;
 --gold:#c90019;--gold2:#ff4a5c;--blue:#d9d6cf;--green:#f0eee8;--rose:#ff4a5c;--red:#ff4a5c;
 --shadow:5px 5px 0 #4a0008;--nred:#c90019;--ndeep:#76000c;--npaper:#f0eee8;--nink:#101010;
@@ -45,10 +45,12 @@ html body .brand small{font-family:var(--ntype);letter-spacing:.14em;text-transf
 html body :is(.sigil,.introSigil){border-radius:0;background:var(--nred);color:var(--npaper);border:2px solid var(--npaper);box-shadow:3px 3px 0 #000}
 html body :is(.tools,.zoom) button,html body #tlBar button{border-radius:0;color:var(--npaper);transition:background .15s}
 html body :is(.tools,.zoom) button:hover,html body #tlBar button:hover,html body :is(.tools,.zoom) button:active{background:var(--nred);color:#fff}
-html body .tools .active{background:var(--ndeep);color:#fff;box-shadow:inset 0 -2px var(--nred)}
+html body :is(.tools,.zoom) .active{background:var(--ndeep);color:#fff;box-shadow:inset 0 -2px var(--nred)}
+html body .zg{border-bottom:1px dashed rgba(240,238,232,.32)}
 html body :is(#meBtn,#findBtn,#allBtn){text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--npaper)}
 html body .search>span{color:var(--nred)}
 html body .search input::placeholder{color:#777;font-family:var(--ntype);font-size:13px}
+html body #res{background:#090909}
 html body #res .it{border-bottom:1px dashed rgba(240,238,232,.18);font-family:var(--ntype);font-size:13px}
 html body #res .it:hover,html body #res .it:active{background:var(--nred);color:#fff}
 html body #res .it:hover small{color:#ffd0d5}
@@ -216,6 +218,19 @@ html body .tuB button.tuQ{border-color:transparent;color:#8c8a87}
 html body .tuBtn{border-radius:0;background:var(--nred);border:1px solid var(--nred);color:#fff;text-transform:uppercase;letter-spacing:.14em}
 html body .tuOn{outline-color:#ff1f3a}
 #wrap .card.tuOn{stroke:#ff1f3a;stroke-width:4}
+/* пульсация обучения: жёсткая красная рамка без скруглений, расходится рваными шагами, как удар в манге; снаружи белая пунктирная «монтажная» рамка мигает */
+:root:root{--tu-conf:#ff1f3a,#c90019,#f0eee8,#ffffff,#8c8a87,#76000c;--tu-emo:✕ ✦ ◆ ‼ ▲}
+html body .tuR{border-radius:0!important}
+html body .tuR i{border:3px solid #ff1f3a;border-radius:0;box-sizing:border-box;animation:ntuRip 1.3s steps(5,end) infinite}
+html body .tuR::before{content:"";position:absolute;left:-7px;top:-7px;right:-7px;bottom:-7px;border:1px dashed rgba(240,238,232,.85);animation:ntuBlink 1.3s steps(1,end) infinite}
+@keyframes ntuRip{0%{transform:scale(.96);opacity:1}100%{transform:scale(1.22);opacity:0}}
+@keyframes ntuBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+html body .tuH img{animation:tuPoke .6s steps(2,end) infinite alternate}
+html body .tuM{animation:tuBob 2.6s steps(5,end) infinite}
+html body .tuCf{border-radius:0}
+html body .tuCf.em{color:#ff1f3a;font-family:var(--ntype);font-weight:700}
+html body .tuB[data-kb],html body .tuB[data-cp]{border-left-width:5px}
+html body .tuOn{outline:2px dashed #ff1f3a;outline-offset:3px}
 #wrap .panel{rx:0;ry:0;stroke-dasharray:2 6}
 
 /* появление: штамп, а не плавное всплытие; только при загрузке и только если движение не выключено */
@@ -227,7 +242,7 @@ html body #intro:not(.gone) #enter{animation:nbeat 2.2s ease-in-out infinite}
 @keyframes nbeat{50%{box-shadow:6px 6px 0 #000,0 0 20px rgba(224,0,45,.8)}}
 body.still #wrap .p,body.still #wrap .p>.sh1{transition:none}
 body.still #wrap .sd,body.still #wrap .live .p,body.still .info.open,body.still :is(.brand,.tools,.search),body.still #enter{animation:none!important}
-body.still #wrap :is(.lamp,.hb,.nsi),body.still .info.open::after{animation:none!important}
+body.still #wrap :is(.lamp,.hb,.nsi),body.still .info.open::after,body.still .tuR::before,body.still .tuR i{animation:none!important}
 @media(prefers-reduced-motion:reduce){html body *,#wrap *,html body .info::after{animation:none!important}#nbg .nfx{display:none}}
 
 /* ── четыре «поломки архива». Анимируются только transform, translate и opacity (без теней, фильтров и размытия),
@@ -263,6 +278,7 @@ html body .info.open::after{animation:nghost .5s steps(1,end)}
 @keyframes nthrob{0%,30%,100%{transform:scale(1) rotate(0deg)}4%{transform:scale(1.32) rotate(-4deg)}8%{transform:scale(.94) rotate(3deg)}12%{transform:scale(1.2) rotate(-3deg)}17%{transform:scale(1) rotate(2deg)}23%{transform:scale(1) rotate(-1deg)}}
 
 @media(max-width:700px){
+html body :is(#meBtn,#findBtn,#allBtn){font-size:11px;letter-spacing:.03em}
 html body .brand b{font-size:12px;letter-spacing:.12em}
 html body .brand{border-left-width:4px}
 html body .info{box-shadow:0 -4px 0 var(--ndeep)}
@@ -347,8 +363,8 @@ body.still .live .p,body.still .gr{animation:none}
 <div class="topbar" id="top">
 <div class="brand"><div class="sigil">✥</div><div><b>Хроники рода</b><small id="brandSub">Семейное древо</small></div></div>
 <div class="search" id="sb"><span>⌕</span><input id="q" placeholder="Найти участника…" autocomplete="off"><div id="res"></div></div>
-<div class="tools t2"><button id="meBtn" title="Показать всех моих родственников" aria-label="Моя семья">Моя семья</button><button id="findBtn" title="Найти себя на схеме" aria-label="Найти себя">Найти себя</button><button id="allBtn" title="Общее древо чата" aria-label="Всё древо" style="display:none">Всё древо</button><button id="feedBtn" title="Лента событий" aria-label="Лента событий">≡</button><button id="tlBtn" title="Ползунок времени" aria-label="Ползунок времени">◷</button></div>
-<div class="tools"><button id="reset" title="Сбросить вид" aria-label="Сбросить вид">↺</button><button id="png" title="Сохранить схему картинкой" aria-label="Сохранить картинкой"><svg viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></button><button id="fx" title="Эффекты: выключить" aria-label="Эффекты">✦</button><button id="snd" title="Звук: выключить" aria-label="Звук">♪</button><button id="bHelp" title="Как пользоваться" aria-label="Как пользоваться"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.3-.8.6-.8 1.3M8 11.6v.1"/></svg></button></div>
+<div class="tools t2"><button id="meBtn" title="Показать всех моих родственников" aria-label="Моя семья">Моя семья</button><button id="findBtn" title="Найти себя на схеме" aria-label="Найти себя">Найти себя</button><button id="allBtn" title="Общее древо чата" aria-label="Всё древо" style="display:none">Всё древо</button></div>
+<div class="tools"><button id="home" title="Показать всё древо" aria-label="Показать всё древо"><svg viewBox="0 0 16 16"><path d="M2.4 7.6 8 2.8l5.6 4.8M3.9 6.7V13.2h8.2V6.7M6.6 13.2V9.4h2.8v3.8"/></svg></button><button id="png" title="Сохранить схему картинкой" aria-label="Сохранить картинкой"><svg viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></button><button id="fx" title="Эффекты: выключить" aria-label="Эффекты">✦</button><button id="snd" title="Звук: выключить" aria-label="Звук">♪</button><button id="bHelp" title="Как пользоваться" aria-label="Как пользоваться"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.3-.8.6-.8 1.3M8 11.6v.1"/></svg></button></div>
 </div>
 <div id="intro"><div class="introBox"><div class="introSigil">✥</div><div class="nkick">UNEARTH THE TRUTH // ДЕЛО № 001</div><h1>Хроники рода</h1><p id="introSub">Семейное древо</p><div class="ntag">В каждой семье есть <span>тёмная сторона.</span></div><button id="enter" type="button">Войти</button><div class="introNote">Со звуком · выключить можно кнопкой ♪ сверху</div></div></div>
 <div class="footer" id="foot"></div>
@@ -359,18 +375,18 @@ body.still .live .p,body.still .gr{animation:none}
 <div class="mm" id="mm"><svg id="mmSvg" aria-label="Миникарта"></svg></div>
 <div id="tlBar"><button id="tlPlay" title="Проиграть" aria-label="Проиграть">▶</button><div class="tlMid"><input type="range" id="tlRange" min="0" max="0" value="0" aria-label="Время"><div id="tlCap"></div></div><button id="tlClose" title="Закрыть" aria-label="Закрыть">×</button></div>
 <div class="hint">Перетаскивайте · колесо мыши — масштаб · нажмите на карточку</div>
-<div class="zoom" id="ctl"><button id="zin" title="Приблизить" aria-label="Приблизить">+</button><button id="zout" title="Отдалить" aria-label="Отдалить">&minus;</button><button id="home" title="Показать всё древо" aria-label="Показать всё древо">&#8962;</button><button id="gUp" class="sm" title="Поколение выше" aria-label="Поколение выше">▲</button><button id="gDown" class="sm" title="Поколение ниже" aria-label="Поколение ниже">▼</button></div>
+<div class="zoom" id="ctl"><div class="zg" id="zev"><button id="feedBtn" title="Лента событий" aria-label="Лента событий">≡</button><button id="tlBtn" title="История древа: ползунок времени" aria-label="Ползунок времени">◷</button></div><button id="zin" title="Приблизить" aria-label="Приблизить">+</button><button id="zout" title="Отдалить" aria-label="Отдалить">&minus;</button><button id="gUp" class="sm" title="Поколение выше" aria-label="Поколение выше">▲</button><button id="gDown" class="sm" title="Поколение ниже" aria-label="Поколение ниже">▼</button></div>
 <div class="sheet" id="help"><div class="box"><h2>Как пользоваться</h2>
-<ol><li><b>Нажмите на карточку</b> — справа (на телефоне снизу) откроется досье: родители, супруги, дети, братья и сёстры. На схеме останется только его родня, а внутри карточек появится, кем каждый ему приходится. Нажмите на пустое место, чтобы вернуть всех. Стрелка ▾ (или нажатие на шапку) сворачивает досье.</li>
+<ol><li><b>Нажмите на карточку</b> — справа (на телефоне снизу) откроется досье: родители, супруги, дети, братья и сёстры. На схеме останется только его родня, а внутри карточек появится, кем каждый ему приходится. Нажмите на пустое место, чтобы вернуть всех. Стрелка ▾ (или нажатие на шапку) сворачивает досье. Пока досье развёрнуто, миникарта и правая панель кнопок плавно прячутся; свернёте или закроете досье — вернутся.</li>
 <li><b>Поиск</b> сверху: начните вводить имя и выберите человека из списка.</li>
 <li><b>Связь между людьми:</b> в досье нажмите «Показать связь…», затем на втором человеке.</li>
-<li><b>Масштаб и сдвиг:</b> кнопки «+» и «−», щипок двумя пальцами или колёсико мыши; схему можно тянуть пальцем. «⌂» — показать всё древо, «▲» и «▼» — перейти к соседнему поколению.</li>
+<li><b>Масштаб и сдвиг:</b> кнопки «+» и «−», щипок двумя пальцами или колёсико мыши; схему можно тянуть пальцем. «▲» и «▼» — перейти к соседнему поколению. «⌂» в верхней строке показывает всё древо и сбрасывает выбор.</li>
 <li><b>Звук:</b> фоновая музыка и щелчки включаются при входе; кнопка «♪» сверху выключает и включает звук.</li>
-<li><b>Фильтр:</b> когда выбран человек, сверху можно оставить всех родственников, только кровных или только не кровных. Кровные (красные подписи) связаны через родителей и детей, включая усыновление первой парой; не кровные (белые) — это супруги кровных родственников (родня этих супругов не показывается). «↺» сбрасывает вид.</li>
+<li><b>Фильтр:</b> когда выбран человек, сверху можно оставить всех родственников, только кровных или только не кровных. Кровные (красные подписи) связаны через родителей и детей, включая усыновление первой парой; не кровные (белые) — это супруги кровных родственников (родня этих супругов не показывается). «⌂» сверху сбрасывает вид.</li>
 <li><b>Пол:</b> по умолчанию ни у кого не задан, подписи нейтральные. В досье выберите «мужской», «женский» или «нейтральный»: подписи поменяются сразу. Пол запоминается для каждого человека отдельно, пока открыта страница, и нигде не записывается; «сбросить всё» возвращает нейтральные подписи. Свой пол спрашивается один раз; позже его можно указать в своём профиле (нажмите на свою карточку, строка «Мой пол»).</li>
-<li><b>Моя семья:</b> кнопка сверху показывает всех ваших родственников в любом колене и их список. В первый раз выберите себя (запоминается в этом браузере), а в досье и поиске появляется «кем приходится вам». Кнопка «Найти себя» приближает схему к вашей карточке, а «Показать семью этого человека» в досье любого участника показывает его родню.</li>
-<li><b>Лента (≡)</b> показывает браки, разводы и усыновления от новых к старым; нажатие на запись ведёт к человеку.</li>
-<li><b>Время (◷):</b> тяните ползунок или нажмите ▶, чтобы увидеть, как древо росло. Картинка (PNG) сохраняет то, что показано на ползунке.</li>
+<li><b>Моя семья:</b> кнопка сверху показывает всех ваших родственников в любом колене и их список. В первый раз выберите себя (запоминается в этом браузере), а в досье и поиске появляется «кем приходится вам». На странице вашей собственной династии эта кнопка скрыта: остаются «Найти себя» и «Всё древо». Кнопка «Найти себя» приближает схему к вашей карточке, а «Показать семью этого человека» в досье любого участника показывает его родню.</li>
+<li><b>Лента (≡)</b> в правой панели показывает браки, разводы и усыновления от новых к старым; нажатие на запись ведёт к человеку.</li>
+<li><b>Время (◷)</b> тоже в правой панели: тяните ползунок или нажмите ▶, чтобы увидеть, как древо росло. Картинка (PNG) сохраняет то, что показано на ползунке.</li>
 <li><b>Миникарта</b> появляется слева внизу, когда схема приближена: нажмите или потяните, чтобы переместиться.</li>
 <li><b>Картинка:</b> кнопка со стрелкой вниз собирает схему в PNG.</li></ol>
 <p><b>Обозначения.</b> Светлое сердце с красным контуром — брак, серое перечёркнутое — прежний брак, ярко-красное с белым «!» — кровосмесительный брак (участники такого брака отмечены красной меткой «ЖЕРТВА ИНЦЕСТА»). Рядом с сердцем — полная дата брака. Поколения считаются внутри каждой семьи сверху вниз: I — верхний ряд, где самые ранние браки. Белый пунктир — приёмный родитель, значок ✧ на карточке — усыновлённый. Красная обводка — выбранный человек, белая — его ближайшая родня, красный пунктир — кровные родственники, белый точечный — родня по браку. Красная точка — человек, от которого строится древо.</p>
@@ -381,6 +397,6 @@ body.still .live .p,body.still .gr{animation:none}
 <div class="sheet" id="feed"><div class="box"><h2>Лента событий</h2><div id="feedList"></div><button class="cl">Закрыть</button></div></div>
 
 <script>window.__FT={"meta": {"title": "Семейное древо · Денис", "people": 26, "gens": 4, "focus": "348543640", "legend": ["heart", "warn", "solid"], "adopt": false, "hidden": 0, "events": [[1796423224, "m", [2070149749, 7354121275]], [1796423887, "m", [346921382, 1854582710]], [1796423946, "a", [1974036427, 346921382, 1854582710]], [1796424271, "a", [8922551512, 346921382, 1854582710]], [1796426596, "m", [988797834, 1974036427]], [1796428671, "a", [8980532460, 988797834, 1974036427]], [1796464569, "a", [854303965, 2070149749, 7354121275]], [1796464846, "m", [854303965, 8980532460]], [1796464938, "a", [410328087, 854303965, 8980532460]], [1796465041, "a", [969532547, 854303965, 8980532460]], [1796471518, "m", [712968401, 8117422290]], [1796471829, "a", [8504681126, 346921382, 1854582710]], [1796472488, "a", [8622759613, 854303965, 8980532460]], [1796472530, "m", [8504681126, 8622759613]], [1796472757, "a", [348543640, 8504681126, 8622759613]], [1796472830, "a", [8682732406, 8504681126, 8622759613]], [1796486105, "m", [6741183593, 8673289181]], [1796555917, "x", [6741183593, 8673289181]], [1796556082, "m", [6741183593, 8673289181]], [1796557246, "x", [6741183593, 8673289181]], [1796557495, "m", [6741183593, 8673289181]], [1796565552, "a", [172797476, 346921382, 1854582710]], [1796570197, "x", [6741183593, 8673289181]], [1796570791, "m", [6741183593, 8673289181]], [1796571107, "a", [8117422290, 346921382, 1854582710]], [1796575099, "a", [8673289181, 346921382, 1854582710]], [1796575523, "a", [1195545378, 6741183593, 8673289181]], [1796624903, "a", [420409924, 8504681126, 8622759613]], [1796625529, "m", [420409924, 1035540139]], [1796625553, "x", [420409924, 1035540139]], [1796640798, "a", [632923835, 854303965, 8980532460]], [1796642976, "m", [420409924, 1035540139]], [1796743694, "a", [7864326462, 346921382, 1854582710]], [1796751163, "a", [9136194154, 6741183593, 8673289181]]], "dyn": {"1035540139": "d1035540139", "1495628904": "d1064897924", "1570916845": "d1064897924", "5335612785": "d1064897924", "5578077257": "d1064897924", "733223520": "d1064897924", "765794612": "d1064897924", "8478968658": "d1064897924", "946010264": "d1064897924", "958110090": "d1064897924", "1658201815": "d1064897924_2", "2016699991": "d1064897924_2", "5004421231": "d1064897924_2", "5477190424": "d1064897924_2", "7661530833": "d1064897924_2", "8076688604": "d1064897924_2", "2062385427": "d1064897924_3", "348543640": "d1064897924_3", "410328087": "d1064897924_3", "420409924": "d1064897924_3", "5073147181": "d1064897924_3", "508349803": "d1064897924_3", "5206084945": "d1064897924_3", "632923835": "d1064897924_3", "737864835": "d1064897924_3", "8622759613": "d1064897924_3", "8682732406": "d1064897924_3", "969532547": "d1064897924_3", "1064897924": "d1064897924_4", "1220938979": "d1064897924_4", "1999538966": "d1064897924_4", "2070149749": "d1064897924_4", "338822189": "d1064897924_4", "5180023752": "d1064897924_4", "5243166724": "d1064897924_4", "5354977186": "d1064897924_4", "5359647856": "d1064897924_4", "581360275": "d1064897924_4", "6577277859": "d1064897924_4", "7354121275": "d1064897924_4", "854303965": "d1064897924_4", "919851154": "d1064897924_4", "1195545378": "d1195545378", "9136194154": "d1195545378", "172797476": "d1195545378_2", "1854582710": "d1195545378_2", "1974036427": "d1195545378_2", "346921382": "d1195545378_2", "395416590": "d1195545378_2", "5963066610": "d1195545378_2", "6849013303": "d1195545378_2", "7513135621": "d1195545378_2", "7610326867": "d1195545378_2", "7864326462": "d1195545378_2", "8117422290": "d1195545378_2", "8421295918": "d1195545378_2", "8504681126": "d1195545378_2", "8607560388": "d1195545378_2", "8673289181": "d1195545378_2", "8922551512": "d1195545378_2", "893847495": "d1195545378_2", "8980532460": "d1195545378_2", "1370754239": "d1195545378_3", "2128930328": "d1195545378_3", "6741183593": "d1195545378_3", "881598673": "d1195545378_3", "937217912": "d1195545378_3", "9217824099": "d1220938979", "1229102960": "d1229102960", "988797834": "d1495628904", "6146323672": "d1495628904_2", "5051419024": "d1658201815", "5258499035": "d1658201815", "5955182530": "d1658201815", "5994621727": "d1658201815", "6146853194": "d1658201815", "6274897762": "d1658201815", "6346727006": "d1658201815", "6582401094": "d1658201815", "7056874018": "d1658201815", "7305558274": "d1658201815", "8009982500": "d1658201815", "8182343970": "d1658201815", "8355626260": "d1658201815_2", "888359489": "d1658201815_3", "1695725831": "d1695725831", "437814972": "d437814972", "6191750410": "d6191750410", "6716880834": "d6716880834", "8765097246": "d6716880834", "712968401": "d712968401"}, "dynpage": ""}, "snd": {"bg": "https://stevenhokker.github.io/family-tree/assets/rumble.mp3?v=f6b1039d", "click": "https://stevenhokker.github.io/family-tree/assets/click.mp3?v=dba240a3"}};</script>
-<script src="https://stevenhokker.github.io/family-tree/assets/tree-d01e2092.js"></script>
+<script src="https://stevenhokker.github.io/family-tree/assets/tree-61b14a1e.js"></script>
 <script>(function(){var b=document.body,d=document;function f(){b.classList.toggle('nhid',!!d.hidden)}d.addEventListener('visibilitychange',f);f();})();</script>
 </body></html>
