@@ -27,7 +27,7 @@ function zoomAt(cx,cy,f){
   var p=toSvg(cx,cy);
   vb[0]=p.x-(p.x-vb[0])*f;vb[1]=p.y-(p.y-vb[1])*f;vb[2]*=f;vb[3]*=f;setVB();
 }
-var ptrs={},moved=0,down=null,pinch=0,anim=0,goal=null,vel={x:0,y:0,t:0};
+var r0=null,ptrs={},moved=0,down=null,pinch=0,anim=0,goal=null,vel={x:0,y:0,t:0};
 function calm(){return !window.requestAnimationFrame||(document.body&&document.body.classList.contains('still'));}
 function halt(){if(anim){cancelAnimationFrame(anim);anim=0;}goal=null;window.treeFlying=false;}
 function fly(to,arc){
@@ -49,7 +49,7 @@ function coast(){
   anim=requestAnimationFrame(step);}
 svg.addEventListener('wheel',function(e){e.preventDefault();halt();zoomAt(e.clientX,e.clientY,e.deltaY>0?1.15:1/1.15);},{passive:false});
 svg.addEventListener('pointerdown',function(e){
-  halt();vel={x:0,y:0,t:e.timeStamp};
+  halt();vel={x:0,y:0,t:e.timeStamp};r0=svg.getBoundingClientRect();
   ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
   if(Object.keys(ptrs).length===1){moved=0;down=e.target;}else{moved=99;}
   pinch=0;
@@ -59,7 +59,7 @@ svg.addEventListener('pointermove',function(e){
   var ids=Object.keys(ptrs);
   if(ids.length===1){
     var dx=e.clientX-o.x,dy=e.clientY-o.y;moved+=Math.abs(dx)+Math.abs(dy);
-    if(moved>6){var r=svg.getBoundingClientRect();var k=Math.max(vb[2]/r.width,vb[3]/r.height);
+    if(moved>6){var r=r0||(r0=svg.getBoundingClientRect());var k=Math.max(vb[2]/r.width,vb[3]/r.height);
       vb[0]-=dx*k;vb[1]-=dy*k;setVB();
       var dt=Math.max(8,e.timeStamp-vel.t);vel={x:dx/dt,y:dy/dt,t:e.timeStamp};}
     o.x=e.clientX;o.y=e.clientY;
@@ -460,7 +460,8 @@ function lines(){return Array.prototype.slice.call(svg.querySelectorAll('.e poly
 function plen(p){try{return p.getTotalLength();}catch(e){return 0;}}
 function buildFx(){
   if(fxBuilt)return;fxBuilt=true;
-  var vb=HV.split(' ').map(Number),H=vb[3]||1,n=0;
+  var vb=HV.split(' ').map(Number),H=vb[3]||1,n=0,
+    io=window.IntersectionObserver&&new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('xoff',!e.isIntersecting);});},{rootMargin:'60px'});
   lines().forEach(function(pl){
     var L=plen(pl);if(!(L>12))return;n++;
     var g=pl.parentNode,dashed=pl.getAttribute('stroke-dasharray')&&g.classList.contains('far')||g.classList.contains('ad')||g.getAttribute('data-k')==='x';
@@ -477,7 +478,7 @@ function buildFx(){
     f.style.strokeDasharray=pulse+' '+(L+pulse);
     f.style.animationDuration=Math.max(3.6,Math.min(12,L/70/0.6))+'s';
     f.style.animationDelay=(1.6+delay+(n*0.53)%4)+'s';
-    g.appendChild(f);
+    g.appendChild(f);if(io)io.observe(f);
   });
   svg.querySelectorAll('.p').forEach(function(g,i){
     var c=g.querySelector('.card'),y=c?+c.getAttribute('y'):0;
