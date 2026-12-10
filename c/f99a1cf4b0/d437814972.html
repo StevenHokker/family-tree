@@ -11,13 +11,31 @@
 --shadow:5px 5px 0 #4a0008;--nred:#c90019;--ndeep:#76000c;--npaper:#f0eee8;--nink:#101010;
 --ndisp:Oswald,"Bebas Neue","Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;--ntype:"Special Elite","Courier New",Courier,"Liberation Mono",monospace}
 html body{background:#111;font-family:var(--ndisp);font-size:15px;letter-spacing:.02em}
-html body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:
-radial-gradient(ellipse at 15% 18%,rgba(90,0,11,.55),transparent 38%),
-radial-gradient(ellipse at 88% 85%,rgba(60,60,60,.7),transparent 44%),
-repeating-linear-gradient(130deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px)}
 html body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.07;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
 html body :is(button,input,select){font-family:var(--ndisp)}
 html body :is(button,input){border-radius:0}
+
+/* ===== фон: растр-полутон + пепел и красные искры; один контейнер между фоном и схемой ===== */
+#nbg{position:fixed;inset:0;z-index:0;contain:layout paint;pointer-events:none;overflow:hidden;background:#111}
+#nbg .nbgr{position:absolute;inset:-12%;pointer-events:none;will-change:transform;
+background:radial-gradient(circle,rgba(240,238,232,.16) 1.2px,transparent 1.6px) 0 0/9px 9px,
+radial-gradient(circle,rgba(201,0,25,.22) 1.6px,transparent 2.1px) 4px 4px/18px 18px;
+animation:ndrift 80s linear infinite alternate}
+@keyframes ndrift{to{transform:translate3d(26px,18px,0)}}
+/* статичная виньетка вместо тяжёлых масок: не анимируется */
+#nbg .nvig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(17,17,17,0) 30%,rgba(17,17,17,.55) 70%,rgba(17,17,17,.92) 100%),radial-gradient(ellipse at 14% 16%,rgba(90,0,11,.45),transparent 38%)}
+#nbg .nfx{position:absolute;inset:0;pointer-events:none}
+#nbg .nfx i{position:absolute;display:block;opacity:0;border-radius:50%}
+#nbg .na{top:0;background:radial-gradient(ellipse at 40% 40%,#f0eee8 0,rgba(169,167,164,.65) 50%,rgba(169,167,164,0) 74%);animation:nashA linear infinite}
+#nbg .na.g{background:radial-gradient(ellipse at 40% 40%,#a9a7a4 0,rgba(120,118,115,.6) 50%,rgba(120,118,115,0) 74%)}
+#nbg .na.b{animation-name:nashB}
+@keyframes nashA{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0deg)}8%{opacity:var(--o)}25%{transform:translate3d(16px,24vh,0) rotate(30deg)}50%{transform:translate3d(-12px,50vh,0) rotate(-24deg)}75%{transform:translate3d(14px,78vh,0) rotate(26deg)}92%{opacity:var(--o)}100%{opacity:0;transform:translate3d(0,108vh,0) rotate(0deg)}}
+@keyframes nashB{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0deg)}8%{opacity:var(--o)}25%{transform:translate3d(-16px,24vh,0) rotate(-30deg)}50%{transform:translate3d(12px,50vh,0) rotate(24deg)}75%{transform:translate3d(-14px,78vh,0) rotate(-26deg)}92%{opacity:var(--o)}100%{opacity:0;transform:translate3d(0,108vh,0) rotate(0deg)}}
+#nbg .ns{top:100%;background:radial-gradient(circle,#ff4a5c 0,#c90019 42%,rgba(201,0,25,0) 74%);animation:nspark linear infinite}
+@keyframes nspark{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:var(--o)}30%{opacity:.25;transform:translate3d(10px,-22vh,0)}44%{opacity:var(--o)}62%{opacity:.3;transform:translate3d(-8px,-46vh,0)}100%{opacity:0;transform:translate3d(6px,-78vh,0)}}
+body.still #nbg .nbgr{animation:none}
+body.still #nbg .nfx{display:none}
+body.nhid #nbg :is(.nbgr,.nfx i){animation-play-state:paused}
 
 /* панели: чёрные, резкие, без скруглений */
 html body :is(.brand,.tools,.search,.zoom,.mm,.flt,.legend,#res,#tlBar){background:rgba(9,9,9,.94);border:1px solid rgba(240,238,232,.28);border-radius:0;box-shadow:4px 4px 0 rgba(0,0,0,.6)}
@@ -210,7 +228,7 @@ html body #intro:not(.gone) #enter{animation:nbeat 2.2s ease-in-out infinite}
 body.still #wrap .p,body.still #wrap .p>.sh1{transition:none}
 body.still #wrap .sd,body.still #wrap .live .p,body.still .info.open,body.still :is(.brand,.tools,.search),body.still #enter{animation:none!important}
 body.still #wrap :is(.lamp,.hb,.nsi),body.still .info.open::after{animation:none!important}
-@media(prefers-reduced-motion:reduce){html body *,#wrap *,html body .info::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html body *,#wrap *,html body .info::after{animation:none!important}#nbg .nfx{display:none}}
 
 /* ── четыре «поломки архива». Анимируются только transform, translate и opacity (без теней, фильтров и размытия),
    каждая короткая и редкая; кнопка «✦» и prefers-reduced-motion их выключают. ── */
@@ -252,6 +270,7 @@ html body .introBox{padding:24px 18px 20px}
 html body::after{opacity:.05}
 }
 </style></head><body>
+<div id="nbg" aria-hidden="true"><div class="nbgr"></div><div class="nvig"></div><div class="nfx"><i class="na" style="left:6%;width:4px;height:5px;--o:.4;animation-duration:28s;animation-delay:-0s"></i><i class="na g b" style="left:19%;width:5px;height:7px;--o:.7;animation-duration:35s;animation-delay:-5s"></i><i class="na" style="left:31%;width:6px;height:7px;--o:.6;animation-duration:42s;animation-delay:-10s"></i><i class="na b" style="left:44%;width:7px;height:9px;--o:.5;animation-duration:32s;animation-delay:-15s"></i><i class="na g" style="left:57%;width:4px;height:5px;--o:.4;animation-duration:39s;animation-delay:-20s"></i><i class="na b" style="left:69%;width:5px;height:7px;--o:.7;animation-duration:29s;animation-delay:-25s"></i><i class="na" style="left:82%;width:6px;height:7px;--o:.6;animation-duration:36s;animation-delay:-30s"></i><i class="na g b" style="left:93%;width:7px;height:9px;--o:.5;animation-duration:43s;animation-delay:-4s"></i><i class="ns" style="left:14%;width:4px;height:4px;--o:.7;animation-duration:10s;animation-delay:-0s"></i><i class="ns" style="left:38%;width:5px;height:5px;--o:.8;animation-duration:13s;animation-delay:-4s"></i><i class="ns" style="left:63%;width:4px;height:4px;--o:.9;animation-duration:16s;animation-delay:-8s"></i><i class="ns" style="left:87%;width:5px;height:5px;--o:.7;animation-duration:12s;animation-delay:-12s"></i></div></div>
 <div id="wrap"><svg xmlns="http://www.w3.org/2000/svg" id="tree" viewBox="0 0 600 372" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" font-family="'DejaVu Sans', 'Noto Sans', Roboto, 'Segoe UI', Arial, sans-serif"><title>Династия · Sibcrassus</title><style>
 svg{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .panel{fill:rgba(255,255,255,0.02);stroke:rgba(255,255,255,0.071);stroke-width:1.5}
@@ -363,4 +382,5 @@ body.still .live .p,body.still .gr{animation:none}
 
 <script>window.__FT={"meta": {"title": "Династия · Sibcrassus", "people": 2, "gens": 1, "focus": "", "legend": ["broken"], "adopt": false, "hidden": 0, "events": [[1796468609, "m", [437814972, 6146323672]], [1796468673, "x", [437814972, 6146323672]]], "dyn": {"1035540139": "d1035540139", "1495628904": "d1064897924", "1570916845": "d1064897924", "5335612785": "d1064897924", "5578077257": "d1064897924", "733223520": "d1064897924", "765794612": "d1064897924", "8478968658": "d1064897924", "946010264": "d1064897924", "958110090": "d1064897924", "1658201815": "d1064897924_2", "2016699991": "d1064897924_2", "5004421231": "d1064897924_2", "5477190424": "d1064897924_2", "7661530833": "d1064897924_2", "8076688604": "d1064897924_2", "2062385427": "d1064897924_3", "348543640": "d1064897924_3", "410328087": "d1064897924_3", "420409924": "d1064897924_3", "5073147181": "d1064897924_3", "508349803": "d1064897924_3", "5206084945": "d1064897924_3", "632923835": "d1064897924_3", "737864835": "d1064897924_3", "8622759613": "d1064897924_3", "8682732406": "d1064897924_3", "969532547": "d1064897924_3", "1064897924": "d1064897924_4", "1220938979": "d1064897924_4", "1999538966": "d1064897924_4", "2070149749": "d1064897924_4", "338822189": "d1064897924_4", "5180023752": "d1064897924_4", "5243166724": "d1064897924_4", "5354977186": "d1064897924_4", "5359647856": "d1064897924_4", "581360275": "d1064897924_4", "6577277859": "d1064897924_4", "7354121275": "d1064897924_4", "854303965": "d1064897924_4", "919851154": "d1064897924_4", "1195545378": "d1195545378", "9136194154": "d1195545378", "172797476": "d1195545378_2", "1854582710": "d1195545378_2", "1974036427": "d1195545378_2", "346921382": "d1195545378_2", "395416590": "d1195545378_2", "5963066610": "d1195545378_2", "6849013303": "d1195545378_2", "7513135621": "d1195545378_2", "7610326867": "d1195545378_2", "7864326462": "d1195545378_2", "8117422290": "d1195545378_2", "8421295918": "d1195545378_2", "8504681126": "d1195545378_2", "8607560388": "d1195545378_2", "8673289181": "d1195545378_2", "8922551512": "d1195545378_2", "893847495": "d1195545378_2", "8980532460": "d1195545378_2", "1370754239": "d1195545378_3", "2128930328": "d1195545378_3", "6741183593": "d1195545378_3", "881598673": "d1195545378_3", "937217912": "d1195545378_3", "9217824099": "d1220938979", "1229102960": "d1229102960", "988797834": "d1495628904", "6146323672": "d1495628904_2", "5051419024": "d1658201815", "5258499035": "d1658201815", "5955182530": "d1658201815", "5994621727": "d1658201815", "6146853194": "d1658201815", "6274897762": "d1658201815", "6346727006": "d1658201815", "6582401094": "d1658201815", "7056874018": "d1658201815", "7305558274": "d1658201815", "8009982500": "d1658201815", "8182343970": "d1658201815", "8355626260": "d1658201815_2", "888359489": "d1658201815_3", "1695725831": "d1695725831", "437814972": "d437814972", "6191750410": "d6191750410", "6716880834": "d6716880834", "8765097246": "d6716880834", "712968401": "d712968401"}, "dynpage": "d437814972"}, "snd": {"bg": "https://stevenhokker.github.io/family-tree/assets/rumble.mp3?v=f6b1039d", "click": "https://stevenhokker.github.io/family-tree/assets/click.mp3?v=dba240a3"}};</script>
 <script src="https://stevenhokker.github.io/family-tree/assets/tree-d01e2092.js"></script>
+<script>(function(){var b=document.body,d=document;function f(){b.classList.toggle('nhid',!!d.hidden)}d.addEventListener('visibilitychange',f);f();})();</script>
 </body></html>
