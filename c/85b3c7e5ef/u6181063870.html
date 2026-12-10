@@ -5,7 +5,7 @@
 <link rel="icon" href="data:,">
 <title>Семейное древо · /</title>
 <script>document.documentElement.className+=' js';try{if((location.hash==='#me'||location.hash==='#all'||location.hash==='#fam')&&sessionStorage.getItem('ftin')==='1')document.documentElement.className+=' ftauto';}catch(e){}setTimeout(function(){if(window.__ftReady)return;var i=document.getElementById('intro');if(i)i.style.display='none';},4000);</script>
-<link rel="stylesheet" href="https://stevenhokker.github.io/family-tree/assets/tree-f859bb6c.css"><style>
+<link rel="stylesheet" href="https://stevenhokker.github.io/family-tree/assets/tree-55308c09.css"><style>
 :root:root{--bg:#111;--panel:#0d0d0d;--panel2:#171717;--line:#555;--text:#f0eee8;--muted:#a9a7a4;
 --gold:#c90019;--gold2:#ff4a5c;--blue:#d9d6cf;--green:#f0eee8;--rose:#ff4a5c;--red:#ff4a5c;
 --shadow:5px 5px 0 #4a0008;--nred:#c90019;--ndeep:#76000c;--npaper:#f0eee8;--nink:#101010;
@@ -223,7 +223,7 @@ html body .tuOn{outline-color:#ff1f3a}
 html body .tuR{border-radius:0!important}
 html body .tuR i{border:3px solid #ff1f3a;border-radius:0;box-sizing:border-box;animation:ntuRip 1.3s steps(5,end) infinite}
 html body .tuR::before{content:"";position:absolute;left:-7px;top:-7px;right:-7px;bottom:-7px;border:1px dashed rgba(240,238,232,.85);animation:ntuBlink 1.3s steps(1,end) infinite}
-@keyframes ntuRip{0%{transform:scale(.96);opacity:1}100%{transform:scale(1.22);opacity:0}}
+@keyframes ntuRip{0%{transform:scale(var(--rsx,.96),var(--rsy,.96));opacity:1}100%{transform:scale(var(--rex,1.22),var(--rey,1.22));opacity:0}}
 @keyframes ntuBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
 html body .tuH img{animation:tuPoke .6s steps(2,end) infinite alternate}
 html body .tuM{animation:tuBob 2.6s steps(5,end) infinite}
@@ -384,7 +384,7 @@ body.still .live .p,body.still .gr{animation:none}
 <li><b>Звук:</b> фоновая музыка и щелчки включаются при входе; кнопка «♪» сверху выключает и включает звук.</li>
 <li><b>Фильтр:</b> когда выбран человек, сверху можно оставить всех родственников, только кровных или только не кровных. Кровные (красные подписи) связаны через родителей и детей, включая усыновление первой парой; не кровные (белые) — это супруги кровных родственников (родня этих супругов не показывается). «⌂» сверху сбрасывает вид.</li>
 <li><b>Пол:</b> по умолчанию ни у кого не задан, подписи нейтральные. В досье выберите «мужской», «женский» или «нейтральный»: подписи поменяются сразу. Пол запоминается для каждого человека отдельно, пока открыта страница, и нигде не записывается; «сбросить всё» возвращает нейтральные подписи. Свой пол спрашивается один раз; позже его можно указать в своём профиле (нажмите на свою карточку, строка «Мой пол»).</li>
-<li><b>Моя семья:</b> кнопка сверху показывает всех ваших родственников в любом колене и их список. В первый раз выберите себя (запоминается в этом браузере), а в досье и поиске появляется «кем приходится вам». На странице вашей собственной династии эта кнопка скрыта: остаются «Найти себя» и «Всё древо». Кнопка «Найти себя» приближает схему к вашей карточке, а «Показать семью этого человека» в досье любого участника показывает его родню.</li>
+<li><b>Моя семья:</b> кнопка сверху показывает всех ваших родственников в любом колене и их список. В первый раз выберите себя (запоминается в этом браузере), а в досье и поиске появляется «кем приходится вам». На странице вашей собственной династии эта кнопка скрыта: остаются «Найти себя» и «Всё древо»; на чужой она остаётся. Кнопка «Найти себя» приближает схему к вашей карточке, а «Показать семью этого человека» в досье любого участника показывает его родню.</li>
 <li><b>Лента (≡)</b> в правой панели показывает браки, разводы и усыновления от новых к старым; нажатие на запись ведёт к человеку.</li>
 <li><b>Время (◷)</b> тоже в правой панели: тяните ползунок или нажмите ▶, чтобы увидеть, как древо росло. Картинка (PNG) сохраняет то, что показано на ползунке.</li>
 <li><b>Миникарта</b> появляется слева внизу, когда схема приближена: нажмите или потяните, чтобы переместиться.</li>
@@ -397,6 +397,6 @@ body.still .live .p,body.still .gr{animation:none}
 <div class="sheet" id="feed"><div class="box"><h2>Лента событий</h2><div id="feedList"></div><button class="cl">Закрыть</button></div></div>
 
 <script>window.__FT={"meta": {"title": "Семейное древо · /", "people": 7, "gens": 3, "focus": "6181063870", "legend": ["heart", "solid"], "adopt": false, "hidden": 0, "events": [[1796446420, "m", [1974036427, 5177986323]], [1796446450, "a", [944915078, 1974036427, 5177986323]], [1796576722, "a", [6181063870, 1974036427, 5177986323]], [1796576852, "m", [1627627669, 8921148431]], [1796577642, "m", [944915078, 8970540836]], [1796577838, "a", [1627627669, 944915078, 8970540836]]], "dyn": {"1570011800": "d1570011800", "1600461213": "d1570011800", "1627627669": "d1570011800", "1974036427": "d1570011800", "5083446672": "d1570011800", "5177986323": "d1570011800", "6181063870": "d1570011800", "944915078": "d1570011800", "8921148431": "d1570011800_2", "8970540836": "d1570011800_3"}, "dynpage": ""}, "snd": {"bg": "https://stevenhokker.github.io/family-tree/assets/rumble.mp3?v=f6b1039d", "click": "https://stevenhokker.github.io/family-tree/assets/click.mp3?v=dba240a3"}};</script>
-<script src="https://stevenhokker.github.io/family-tree/assets/tree-61b14a1e.js"></script>
+<script src="https://stevenhokker.github.io/family-tree/assets/tree-491b6b91.js"></script>
 <script>(function(){var b=document.body,d=document;function f(){b.classList.toggle('nhid',!!d.hidden)}d.addEventListener('visibilitychange',f);f();})();</script>
 </body></html>

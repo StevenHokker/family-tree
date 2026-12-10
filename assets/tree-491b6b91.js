@@ -605,10 +605,12 @@ function ownGender(v){
 /* ── DYNASTY_V1: «Моя семья» открывает готовую лёгкую страницу вашей династии (кровные и супруги).
    Раскладку считает бот заранее, телефон ничего не пересчитывает: только грузит маленькую страницу. ── */
 var DYN=META.dyn||{},DYNPAGE=META.dynpage||'';
+var SVER=(function(){try{var q=document.querySelectorAll('script[src]'),i,m;for(i=0;i<q.length;i++){m=/tree-([0-9a-f]{8})\.js/.exec(q[i].getAttribute('src')||'');if(m)return m[1];}}catch(e){}return '';})();
+function pgUrl(n,h){return n+'.html'+(SVER?'?v='+SVER:'')+'#'+h;}   /* адрес другой страницы сайта: новая версия сайта = новый адрес, кэш не мешает */
 function goDyn(id,h){var f=DYN[id];if(!f||f===DYNPAGE)return false;
   if(!/^https?:/.test(location.protocol))return false;   /* файл из Telegram (content://, file://): страниц рядом нет, переход плодит пустые вкладки */
   try{sessionStorage.setItem('ftin','1');}catch(e){}
-  location.replace(f+'.html#'+(h||'me'));return true;}
+  location.replace(pgUrl(f,h||'me'));return true;}
 function openMine(){if(goDyn(ME))return;if(ME&&ME in P)openFamily();else openPick();}
 /* «Показать семью этого человека»: тот же путь, что у «Моя семья» — готовая страница династии этого человека, а если она та же или её нет, семья открывается здесь */
 function openOther(id){
@@ -618,13 +620,13 @@ function openOther(id){
 $('meBtn').onclick=function(){
   if(ME&&(DYN[ME]||ME in P)){openMine();return;}
   var onIndex=/(^|\/)(index\.html)?$/.test(location.pathname);
-  if(ME&&/^https?:/.test(location.protocol)&&!onIndex){location.replace('index.html#me');return;}
+  if(ME&&/^https?:/.test(location.protocol)&&!onIndex){location.replace(pgUrl('index','me'));return;}
   openPick();
 };
-/* на странице собственной династии «Моя семья» не нужна: остаются «Найти себя» и «Всё древо» */
+/* на странице собственной династии «Моя семья» не нужна: остаются «Найти себя» и «Всё древо»; на чужой династии кнопка остаётся */
 function syncMeBtn(){$('meBtn').style.display=(DYNPAGE&&ME&&DYN[ME]===DYNPAGE)?'none':'';}
 syncMeBtn();
-if(DYNPAGE&&/^https?:/.test(location.protocol)){var ab=$('allBtn');ab.style.display='';ab.onclick=function(){try{sessionStorage.setItem('ftin','1');}catch(e){}location.replace('index.html#all');};}
+if(DYNPAGE&&/^https?:/.test(location.protocol)){var ab=$('allBtn');ab.style.display='';ab.onclick=function(){try{sessionStorage.setItem('ftin','1');}catch(e){}location.replace(pgUrl('index','all'));};}
 if(location.hash==='#me'&&ME&&ME in P)setTimeout(openFamily,900);
 if(location.hash==='#fam'){var ftf='';try{ftf=sessionStorage.getItem('ftfam')||'';sessionStorage.removeItem('ftfam');}catch(e){}
   if(ftf&&ftf in P)setTimeout(function(){openFamily(ftf);},900);}
@@ -863,12 +865,12 @@ var S=[
 {k:'Привет!',x:'Я проведу вас по всем разделам страницы за пару минут. Делайте то, на что показывает рука, или жмите «Дальше».',start:1},
 {k:'Поиск',x:'Нажмите на строку поиска и начните вводить имя участника: список подскажет, а выбор перенесёт к карточке.',kx:'Введите любое имя или первые буквы: список появится ниже.',dx:'Отлично, поиск работает: список подсказывает участников, а выбор переносит к карточке. Жмите «Дальше».',sel:'#sb',ring:1,lift:14,kb:1,manual:1,on:['input'],ok:function(e){return e.target&&e.target.id==='q'&&e.target.value.length>0;},leave:clearQ},
 {k:'Карточка',x:'Я приблизил случайного участника. Нажмите на его карточку, чтобы открыть досье.',sel:selCard,al:onRid,on:['click','pointerup'],ok:onRid,chk:isDossier,skip:function(){return (isDossier()&&!ownDossier())||!randIds().length;},enter:pickRandom},
-{k:'Досье',x:dossierText,sel:meChip,al:dossierAl,skip:function(){return !isDossier();},enter:function(){pan.scrollTop=0;}},
+{k:'Досье',x:dossierText,ring:1,sel:meChip,al:dossierAl,skip:function(){return !isDossier();},enter:function(){pan.scrollTop=0;}},
 {k:'Пол для подписей',x:'Выберите пол — и подписи родства станут точными («брат», «сестра»…). Нажмите на любой вариант. Это видно только вам.',sel:function(){var r=genRow();return r&&r.querySelector('.chip');},al:function(e){var r=genRow();return !!(r&&r.contains(e.target)&&e.target.classList&&e.target.classList.contains('chip'));},on:['click'],ok:function(e){var r=genRow();return !!(r&&r.contains(e.target)&&e.target.classList&&e.target.classList.contains('chip'));},skip:function(){return !genRow();},enter:function(){scrollTo2(genRow());}},
-{k:'Связь между людьми',x:'Кнопка «Показать связь…» в досье показывает цепочку родства между двумя людьми: потом сами нажмёте её, выберете второго человека.',sel:function(){return goBtn(/^Показать связь/);},skip:function(){return !goBtn(/^Показать связь/);},enter:function(){scrollTo2(goBtn(/^Показать связь/));}},
-{k:'Семья человека',x:'«Показать семью этого человека» открывает родню любого участника так же, как «Моя семья»: если у него есть своя страница династии, я приведу туда. Попробуете сами после обучения.',sel:function(){return goBtn(/^(Показать семью|Моя семья)/);},skip:function(){return !goBtn(/^(Показать семью|Моя семья)/);},enter:function(){scrollTo2(goBtn(/^(Показать семью|Моя семья)/));}},
+{k:'Связь между людьми',ring:1,x:'Кнопка «Показать связь…» в досье показывает цепочку родства между двумя людьми: потом сами нажмёте её, выберете второго человека.',sel:function(){return goBtn(/^Показать связь/);},skip:function(){return !goBtn(/^Показать связь/);},enter:function(){scrollTo2(goBtn(/^Показать связь/));}},
+{k:'Семья человека',ring:1,x:'«Показать семью этого человека» открывает родню любого участника так же, как «Моя семья»: если у него есть своя страница династии, я приведу туда. Попробуете сами после обучения.',sel:function(){return goBtn(/^(Показать семью|Моя семья)/);},skip:function(){return !goBtn(/^(Показать семью|Моя семья)/);},enter:function(){scrollTo2(goBtn(/^(Показать семью|Моя семья)/));}},
 {k:'Свернуть досье',x:'Стрелка ▾ сворачивает досье, чтобы оно не закрывало схему; нажатие на шапку делает то же самое. Пока досье развёрнуто, миникарта и правая панель кнопок прячутся, а свернёте или закроете его — вернутся. Нажмите ▾.',sel:'#info .fold',al:'#info .fold,#info .infoHead',on:['click'],ok:function(e){return clickIn(e,'#info .fold,#info .infoHead');},chk:function(){return pan.classList.contains('mini');},skip:function(){return !isOpen();},enter:function(){unfold();scrollTo2(0);},leave:function(){if(pan.classList.contains('mini')){var f=Q('#info .fold');if(f)try{f.click();}catch(e){}}}},
-{k:'Фильтр',x:'Сверху можно оставить всех родственников, только кровных или только не кровных. Выберите вариант.',sel:'#flt',on:['click'],ok:function(e){return clickIn(e,'#flt button');},skip:function(){return !$('flt').classList.contains('on');}},
+{k:'Фильтр',ring:1,x:'Сверху можно оставить всех родственников, только кровных или только не кровных. Выберите вариант.',sel:'#flt',on:['click'],ok:function(e){return clickIn(e,'#flt button');},skip:function(){return !$('flt').classList.contains('on');}},
 {k:'Вернуть всех',x:'Нажмите «⌂» в верхней строке: досье закроется и на схеме снова будут все.',sel:'#home',on:['click'],ok:function(e){if(clickIn(e,'#home')){homed=true;return true;}return false;},chk:function(){return !isOpen();},skip:function(){return !isOpen();}},
 {k:'Масштаб',x:'В правой панели «+» и «−» меняют масштаб. Ещё можно щипком двумя пальцами или колёсиком мыши, а схему — тянуть пальцем. Сейчас нажмите «+».',sel:'#zin',al:'#zin,#zout',wheel:1,on:['click','wheel'],ok:function(e){return e.type==='wheel'||clickIn(e,'#zin,#zout');}},
 {k:'Поколения',x:'В правой панели «▲» и «▼» переносят к соседнему поколению. Нажмите одну из них.',sel:'#gUp',al:'#gUp,#gDown',on:['click'],ok:function(e){return clickIn(e,'#gUp,#gDown');},skip:function(){return !shown($('gUp'));}},
@@ -1011,6 +1013,8 @@ function place(){
   if(rip){   /* кольцо обводит саму цель; у больших целей (панели, длинные ряды) — маленькое у кончика пальца */
     var big=!s.ring&&(r.width>W*0.8||r.height>H*0.3||r.width*r.height>70000),rw=big?40:Math.round(r.width+14),rh=big?40:Math.round(r.height+14);
     rip.style.width=rw+'px';rip.style.height=rh+'px';rip.style.borderRadius=big?'50%':'14px';
+    var ex=big?1.22:Math.min(1.22,1+16/rw),ey=big?1.22:Math.min(1.22,1+16/rh),sx=big?.94:Math.max(.94,1-6/rw),sy=big?.94:Math.max(.94,1-6/rh);
+    rip.style.setProperty('--rsx',sx);rip.style.setProperty('--rsy',sy);rip.style.setProperty('--rex',ex);rip.style.setProperty('--rey',ey);
     rip.style.transform=big?'translate('+(px-20)+'px,'+(py-20)+'px)':'translate('+Math.round(r.left-7)+'px,'+Math.round(r.top-7)+'px)';}
   hh(false);hand.style.visibility='';if(rip)rip.style.visibility='';
   if(wasHid){void hand.offsetWidth;hand.style.transition='';}
